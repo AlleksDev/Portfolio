@@ -1,0 +1,19 @@
+:root {
+  --brand-red: #FF2E3E;
+  --brand-deep: #770D24;
+  --brand-tint: #FFADA5;
+  --brand-paper: #FFFFFF;
+  --brand-ink: #100F12;
+  --brand-on-red: #100F12;
+  --brand-display: "DM Sans", sans-serif;
+  --brand-display-weight: 850;
+  --brand-display-tracking: -0.075em;
+  --brand-body: "Inter", sans-serif;
+  --brand-body-weight: 425;
+  --brand-body-tracking: -0.02em;
+  --brand-mono: "JetBrains Mono", monospace;
+  --brand-mono-weight: 450;
+  --brand-mono-tracking: -0.03em;
+  --brand-radius: 12px;
+  --brand-stroke: 1.75px;
+}

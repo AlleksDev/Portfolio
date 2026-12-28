@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" preserveAspectRatio="none">
+    <title>Pliegue</title>
+    <rect width="240" height="240" fill="#100F12"/><defs><g id="unit"><g fill="none" stroke-width="1.4">
+    <g transform="translate(60 60) rotate(25)" stroke="#FF2E3E"><ellipse rx="82" ry="39" transform="translate(0 -33.300000000000004) rotate(-67)"/>
+<ellipse rx="79.4" ry="38.05" transform="translate(0 -29.6) rotate(-63)"/>
+<ellipse rx="76.8" ry="37.1" transform="translate(0 -25.900000000000002) rotate(-59)"/>
+<ellipse rx="74.2" ry="36.15" transform="translate(0 -22.200000000000003) rotate(-55)"/>
+<ellipse rx="71.6" ry="35.2" transform="translate(0 -18.5) rotate(-51)"/>
+<ellipse rx="69" ry="34.25" transform="translate(0 -14.8) rotate(-47)"/>
+<ellipse rx="66.4" ry="33.3" transform="translate(0 -11.100000000000001) rotate(-43)"/>
+<ellipse rx="63.8" ry="32.35" transform="translate(0 -7.4) rotate(-39)"/>
+<ellipse rx="61.2" ry="31.4" transform="translate(0 -3.7) rotate(-35)"/>
+<ellipse rx="58.6" ry="30.45" transform="translate(0 0) rotate(-31)"/>
+<ellipse rx="56" ry="29.5" transform="translate(0 3.7) rotate(-27)"/>
+<ellipse rx="53.4" ry="28.55" transform="translate(0 7.4) rotate(-23)"/>
+<ellipse rx="50.8" ry="27.6" transform="translate(0 11.100000000000001) rotate(-19)"/>
+<ellipse rx="48.2" ry="26.65" transform="translate(0 14.8) rotate(-15)"/>
+<ellipse rx="45.6" ry="25.7" transform="translate(0 18.5) rotate(-11)"/>
+<ellipse rx="43" ry="24.75" transform="translate(0 22.200000000000003) rotate(-7)"/>
+<ellipse rx="40.4" ry="23.8" transform="translate(0 25.900000000000002) rotate(-3)"/>
+<ellipse rx="37.8" ry="22.85" transform="translate(0 29.6) rotate(1)"/>
+<ellipse rx="35.2" ry="21.9" transform="translate(0 33.300000000000004) rotate(5)"/></g>
+    <g transform="translate(180 180) rotate(25)" stroke="#FFADA5"><ellipse rx="82" ry="39" transform="translate(0 -33.300000000000004) rotate(-67)"/>
+<ellipse rx="79.4" ry="38.05" transform="translate(0 -29.6) rotate(-63)"/>
+<ellipse rx="76.8" ry="37.1" transform="translate(0 -25.900000000000002) rotate(-59)"/>
+<ellipse rx="74.2" ry="36.15" transform="translate(0 -22.200000000000003) rotate(-55)"/>
+<ellipse rx="71.6" ry="35.2" transform="translate(0 -18.5) rotate(-51)"/>
+<ellipse rx="69" ry="34.25" transform="translate(0 -14.8) rotate(-47)"/>
+<ellipse rx="66.4" ry="33.3" transform="translate(0 -11.100000000000001) rotate(-43)"/>
+<ellipse rx="63.8" ry="32.35" transform="translate(0 -7.4) rotate(-39)"/>
+<ellipse rx="61.2" ry="31.4" transform="translate(0 -3.7) rotate(-35)"/>
+<ellipse rx="58.6" ry="30.45" transform="translate(0 0) rotate(-31)"/>
+<ellipse rx="56" ry="29.5" transform="translate(0 3.7) rotate(-27)"/>
+<ellipse rx="53.4" ry="28.55" transform="translate(0 7.4) rotate(-23)"/>
+<ellipse rx="50.8" ry="27.6" transform="translate(0 11.100000000000001) rotate(-19)"/>
+<ellipse rx="48.2" ry="26.65" transform="translate(0 14.8) rotate(-15)"/>
+<ellipse rx="45.6" ry="25.7" transform="translate(0 18.5) rotate(-11)"/>
+<ellipse rx="43" ry="24.75" transform="translate(0 22.200000000000003) rotate(-7)"/>
+<ellipse rx="40.4" ry="23.8" transform="translate(0 25.900000000000002) rotate(-3)"/>
+<ellipse rx="37.8" ry="22.85" transform="translate(0 29.6) rotate(1)"/>
+<ellipse rx="35.2" ry="21.9" transform="translate(0 33.300000000000004) rotate(5)"/></g></g></g></defs><use href="#unit" x="-240" y="-240"/>
+<use href="#unit" x="0" y="-240"/>
+<use href="#unit" x="240" y="-240"/>
+<use href="#unit" x="-240" y="0"/>
+<use href="#unit" x="0" y="0"/>
+<use href="#unit" x="240" y="0"/>
+<use href="#unit" x="-240" y="240"/>
+<use href="#unit" x="0" y="240"/>
+<use href="#unit" x="240" y="240"/></svg>
