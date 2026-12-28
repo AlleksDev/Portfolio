@@ -1,26 +1,3 @@
-.social-links {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.social-links__item {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-circle);
-  background: var(--color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-  transition: all var(--transition-normal);
-  border: var(--line-width) solid var(--color-border);
-}
-
-.social-links__item:hover {
-  background: var(--orange);
-  color: var(--white);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: var(--shadow-red);
-  border-color: transparent;
-}
+.social-links { display: flex; gap: clamp(1.25rem, 2.2vw, 2.4rem); align-items: center }
+.social-links a { font-size: .91rem; gap: .5rem; font-weight: 500 }
+.social-links a svg:last-child { color: var(--muted) }

@@ -1,34 +1,53 @@
 const experiences = [
-    {
-      num: '01',
-      title: 'TECH SIN FRONTERAS',
-      company: 'Vara Network',
-      date: 'Nov. 2023',
-      desc: 'Participación como Front-End Developer y UX/UI Designer. El equipo tuvo un desempeño destacado logrando rapidez de ejecución y excelencia técnica bajo presión, desarrollando una plataforma orientada al entretenimiento y alivio de estrés.',
-      tags: ['Design', 'UX/UI', 'Front-End'],
-      award: '3er lugar',
-    },
-    {
-      num: '02',
-      title: 'VARA SIDE HACKATHON',
-      company: 'Vara Network',
-      date: 'Oct. 2024',
-      desc: 'Desarrollo de VIXEL, una plataforma Web3 descentralizada orientada a la creación de torneos y streaming. Participación clave en branding, conceptualización UI/UX y creación de assets visuales y funcionales del juego.',
-      tags: ['Web3', 'UX/UI', 'Game Assets'],
-      award: '1er lugar',
-    },
-    {
-      num: '03',
-      title: 'VARA MEGAHACKATHON',
-      company: 'Vara Network',
-      date: 'Ene. 2025',
-      desc: 'Competencia internacional en la que destacamos en la categoría Avanzada. Continuación del desarrollo de VIXEL demostrando innovación y éxito competitivo desarrollando aplicaciones en la red de Vara.',
-      tags: ['Web3', 'Front-End'],
-      award: '2do lugar',
-    }
-  ];
+  {
+    title: 'Notaría 178',
+    date: 'Mar 2026 — Actualidad',
+    role: 'Diseño UI/UX y frontend',
+    desc: 'Lideré la identidad visual y el diseño del sistema interno. Desarrollé vistas que permiten a las sucursales coordinar sus trámites en tiempo real.',
+    project: 'notaria-178',
+  },
+  {
+    title: 'SebWave',
+    date: 'Talent Land 2026',
+    role: 'Desarrollo fullstack, diseño e IA',
+    desc: 'Desarrollé una aplicación Android para consultar el tráfico en vivo y trabajé en un sistema de semáforos adaptativos con sensores y procesamiento local.',
+    project: 'sebwave',
+  },
+  {
+    title: 'Torre Chiapas',
+    date: 'Dic 2025 — Ene 2026',
+    role: 'Prácticas profesionales · Fullstack',
+    desc: 'Trabajé en VaultDoc-VD, el archivo digital de la Sociedad Operadora de la Torre Chiapas. Implementé correcciones de imagen para automatizar parte del escaneo.',
+    project: 'vaultdoc-vd',
+  },
+  {
+    title: 'Frimeet',
+    date: 'Sep — Dic 2025',
+    role: 'Diseño y desarrollo fullstack',
+    desc: 'Diseñé el producto y programé un sistema de recomendaciones para elegir lugares en grupo según las preferencias y el presupuesto.',
+    project: 'frimeet',
+  },
+  {
+    title: 'Geova',
+    date: 'May — Ago 2025',
+    role: 'Diseño, análisis funcional y frontend',
+    desc: 'Diseñé la identidad del producto, modelé piezas para fabricación y creé la interfaz que muestra las mediciones del dispositivo.',
+    project: 'geova',
+  },
+  {
+    title: 'Vixel',
+    date: 'Oct 2024 — Ene 2025',
+    role: 'Dirección creativa y frontend',
+    desc: 'Diseñé y dibujé los gráficos de la plataforma de torneos. Ganamos el primer lugar en Vara Side Hackathon y el segundo en la categoría avanzada internacional de Vara MegaHackathon.',
+    project: 'vixel-1',
+  },
+  {
+    title: 'Tech Sin Fronteras',
+    date: 'Nov 2023',
+    role: 'Diseño UI/UX y frontend',
+    desc: 'Participé en el diseño y desarrollo de Coiners Drift, un juego para hacer pausas breves. Obtuvimos el tercer lugar en el hackathon de Vara Network.',
+    project: 'coiners-drift',
+  },
+]
 
-export default experiences;
-
-
-//Compactar los hacks en una sola experiencia, poner notaria y torre chiapas
+export default experiences

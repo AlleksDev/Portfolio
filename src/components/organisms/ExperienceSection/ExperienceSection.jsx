@@ -1,48 +1,33 @@
-import React from 'react';
-import './ExperienceSection.css';
-import experiences from '../../../data/experiences';
+import { Link } from 'react-router-dom'
+import experiences from '../../../data/experiences'
+import Icon from '../../atoms/Icon'
+import './ExperienceSection.css'
 
-const ExperienceSection = () => {
+export default function ExperienceSection() {
   return (
-    <section id="experience" className="reveal">
-      <div className="section-inner">
-        <div className="section-header">
-          <h2 className="section-title">EXPERIENCIA</h2>
-        </div>
-        <div className="exp-grid">
-          {experiences.map((exp, idx) => (
-            <div className="exp-card" key={idx}>
-              <div className="exp-card-header">
-                <span className="exp-card-num">{exp.num}</span>
-                {exp.award && (
-                  <span className="exp-award-badge">
-                    <i className="fa-solid fa-trophy"></i> {exp.award}
-                  </span>
-                )}
+    <section id="experience" tabIndex={-1} aria-labelledby="career" className="block">
+      <div className="wrap">
+        <p className="mono label">03 / Trayectoria</p>
+        <h2 id="career">Experiencia<span className="period">.</span></h2>
+        <div className="history">
+          {experiences.map(({ title, date, role, desc, project }) => (
+            <details key={project} name="experience">
+              <summary>
+                <span className="mono">{date}</span>
+                <strong>{title}</strong>
+                <span>{role}</span>
+                <Icon name="plus" size={25} />
+              </summary>
+              <div>
+                <p>{desc}</p>
+                <Link className="text-link" to={'/project/' + project}>
+                  Ver proyecto <Icon name="external" size={17} />
+                </Link>
               </div>
-
-              <div className="exp-card-content">
-                <div className="exp-meta-row">
-                  <span className="exp-company">{exp.company}</span>
-                  <span className="exp-date">{exp.date}</span>
-                </div>
-                <h3 className="exp-title">{exp.title}</h3>
-                <div className="exp-divider"></div>
-                <p className="exp-desc">{exp.desc}</p>
-                <div className="exp-tags">
-                  {exp.tags.map((tag) => (
-                    <span key={tag} className="exp-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </details>
           ))}
         </div>
       </div>
     </section>
-  );
-};
-
-export default ExperienceSection;
+  )
+}

@@ -1,222 +1,96 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import './Navbar.css';
-import logo from '../../../assets/logo.svg';
-import logoDark from '../../../assets/logo-dark.svg';
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import Icon from '../../atoms/Icon'
+import white from '../../../assets/relieve/alleks-ink.svg'
+import black from '../../../assets/relieve/alleks-paper.svg'
+import './Navbar.css'
 
-const navItems = [
-  { id: 'about', label: 'SOBRE MÍ' },
-  { id: 'projects', label: 'PROYECTOS' },
-  { id: 'skills', label: 'HABILIDADES' },
-  { id: 'experience', label: 'EXPERIENCIA' },
-  { id: 'contact', label: 'CONTACTO' },
-];
+const sections = {
+  hero: 'Inicio',
+  projects: 'Proyectos',
+  about: 'Sobre mí',
+  experience: 'Experiencia',
+  contact: 'Hablemos',
+}
 
-const Navbar = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
-  const [themeFeedback, setThemeFeedback] = useState(null);
-  const [activeSection, setActiveSection] = useState('');
+export default function Navbar() {
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme)
+  const [active, setActive] = useState('hero')
+  const menuButton = useRef(null)
+  const dark = theme === 'dark'
+  const current = pathname === '/' ? active : 'projects'
+  const changeTheme = 'Activar modo ' + (dark ? 'claro' : 'oscuro')
 
   useEffect(() => {
-    const handleScrollState = () => {
-      const hero = document.getElementById('hero');
-      if (hero) {
-        const heroBottom = hero.getBoundingClientRect().bottom;
-        setIsScrolled(heroBottom <= 70);
-      } else {
-        setIsScrolled(true);
-      }
-
-      // Scroll spy para sección activa
-      if (location.pathname === '/') {
-        const sectionIds = ['contact', 'experience', 'skills', 'projects', 'about'];
-        const scrollPos = window.scrollY + 140;
-        let found = '';
-        for (const id of sectionIds) {
-          const el = document.getElementById(id);
-          if (el && el.offsetTop <= scrollPos) {
-            found = id;
-            break;
-          }
-        }
-        setActiveSection(found);
-      } else {
-        setActiveSection('');
-      }
-    };
-
-    handleScrollState();
-    window.addEventListener('scroll', handleScrollState, { passive: true });
-    window.addEventListener('resize', handleScrollState, { passive: true });
+    if (pathname !== '/') return
+    const elements = Object.keys(sections).map(id => document.getElementById(id))
+    const update = () => {
+      const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      const visible = elements.findLast(el => el?.getBoundingClientRect().top <= innerHeight * .32)
+      setActive(end ? 'contact' : visible?.id || 'hero')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
     return () => {
-      window.removeEventListener('scroll', handleScrollState);
-      window.removeEventListener('resize', handleScrollState);
-    };
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const syncTheme = () => {
-      setTheme(document.documentElement.dataset.theme || 'light');
-    };
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') setIsMenuOpen(false);
-    };
-
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, []);
-
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
     }
-    return () => { document.body.style.overflow = ''; };
-  }, [isMenuOpen]);
+  }, [pathname])
 
   useEffect(() => {
-    if (!themeFeedback) return;
-    const timer = setTimeout(() => setThemeFeedback(null), 2200);
-    return () => clearTimeout(timer);
-  }, [themeFeedback]);
-
-  const handleScroll = (event, id) => {
-    event.preventDefault();
-    setIsMenuOpen(false);
-
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-      return;
+    if (!open) return
+    const dismiss = e => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        menuButton.current.focus()
+      }
+      if (e.type === 'pointerdown' && !e.target.closest('.nav')) setOpen(false)
     }
-
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const scrollToTop = (event) => {
-    event.preventDefault();
-    setIsMenuOpen(false);
-
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
-      return;
+    document.addEventListener('keydown', dismiss)
+    document.addEventListener('pointerdown', dismiss)
+    return () => {
+      document.removeEventListener('keydown', dismiss)
+      document.removeEventListener('pointerdown', dismiss)
     }
+  }, [open])
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    setThemeFeedback(nextTheme === 'dark' ? 'Modo Oscuro' : 'Modo Claro');
+  function toggleTheme() {
+    const next = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    setTheme(next)
     try {
-      localStorage.setItem('portfolio-theme', nextTheme);
+      localStorage.setItem('portfolio-theme', next)
     } catch {
-      // El tema sigue funcionando durante la sesión si el almacenamiento está bloqueado.
+      // El cambio también se aplica sin almacenamiento.
     }
-  };
-
-  const isProjectPage = location.pathname.startsWith('/project');
-  const isOverHero = location.pathname === '/' && !isScrolled;
-  const currentLogo = (!isOverHero && theme === 'light') ? logoDark : logo;
-
-  const handleBackToProjects = (event) => {
-    event?.preventDefault();
-    setIsMenuOpen(false);
-    navigate('/');
-    setTimeout(() => {
-      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-  };
+  }
 
   return (
-    <nav className={`site-nav ${isScrolled ? 'is-scrolled' : ''}`} aria-label="Navegación principal">
-      <div className="nav-inner">
-        <div className="nav-brand-group">
-          <a href="/" onClick={scrollToTop} className="nav-logo" aria-label="Alleks, volver al inicio">
-            <img className="nav-logo__image" src={currentLogo} alt="Logo de Alleks" />
-          </a>
-
-          {isProjectPage && (
-            <>
-              <span className="nav-brand-divider" aria-hidden="true" />
-              <button
-                type="button"
-                className="nav-back-btn"
-                onClick={handleBackToProjects}
-                aria-label="Volver a la sección de proyectos"
-              >
-                <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-                <span className="nav-back-btn__text">Volver a proyectos</span>
-              </button>
-            </>
-          )}
-        </div>
-
-        <ul id="primary-navigation" className={`nav-links ${isMenuOpen ? 'is-open' : ''}`}>
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                onClick={(event) => handleScroll(event, item.id)}
-                className={activeSection === item.id ? 'is-active' : ''}
-                aria-current={activeSection === item.id ? 'location' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="nav-actions">
-          <div className="theme-toggle-wrapper">
-            {themeFeedback && (
-              <span className="theme-toast" role="status" aria-live="polite">
-                {themeFeedback === 'Modo Oscuro' ? 'Modo Oscuro' : 'Modo Claro'}
-              </span>
-            )}
-            <button
-              type="button"
-              className={`theme-toggle theme-toggle--${theme}`}
-              onClick={toggleTheme}
-              aria-label={`Cambiar a modo ${theme === 'dark' ? 'claro' : 'oscuro'}`}
-              title={`Cambiar a modo ${theme === 'dark' ? 'claro' : 'oscuro'}`}
-            >
-              <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
-            </button>
-          </div>
-
-          <button
-            type="button"
-            className={`nav-toggle ${isMenuOpen ? 'is-open' : ''}`}
-            onClick={() => setIsMenuOpen((open) => !open)}
-            aria-expanded={isMenuOpen}
-            aria-controls="primary-navigation"
-            aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </div>
+    <nav className="nav wrap" aria-label="Principal"
+      onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
+      <Link className="signature" to="/#hero" aria-label="Alleks, inicio" onClick={() => setOpen(false)}>
+        <img src={dark ? white : black} width="132" height="30" alt="Alleks" />
+      </Link>
+      <button className="menu-toggle" ref={menuButton} aria-controls="nav-links" aria-expanded={open}
+        aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen(!open)}>
+        <Icon name={open ? 'close' : 'menu'} size={25} />
+      </button>
+      <div id="nav-links" className={open ? 'nav-links open' : 'nav-links'}>
+        {Object.entries(sections).map(([id, label]) =>
+          <Link key={id} to={'/#' + id} onClick={() => setOpen(false)}
+            aria-current={current === id ? 'location' : undefined}>{label}</Link>)}
+      </div>
+      <div className="nav-end">
+        <button className="theme-toggle" aria-label={changeTheme} title={changeTheme} onClick={toggleTheme}>
+          <Icon name={dark ? 'sun' : 'moon'} />
+        </button>
+        <Link className="action nav-contact" to="/#contact" aria-current={current === 'contact' ? 'location' : undefined} onClick={() => setOpen(false)}>
+          Hablemos <Icon name="external" size={17} />
+        </Link>
       </div>
     </nav>
-  );
-};
-
-export default Navbar;
+  )
+}

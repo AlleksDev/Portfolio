@@ -1,22 +1,19 @@
-import MainLayout from '../../templates/MainLayout/MainLayout';
-import HeroSection from '../../organisms/HeroSection/HeroSection';
-import AboutSection from '../../organisms/AboutSection/AboutSection';
-import ExperienceSection from '../../organisms/ExperienceSection/ExperienceSection';
-import ProjectsSection from '../../organisms/ProjectsSection/ProjectsSection';
-import SkillsSection from '../../organisms/SkillsSection/SkillsSection';
-import ContactSection from '../../organisms/ContactSection/ContactSection';
+import HeroSection from '../../organisms/HeroSection/HeroSection'
+import AboutSection from '../../organisms/AboutSection/AboutSection'
+import ExperienceSection from '../../organisms/ExperienceSection/ExperienceSection'
+import ProjectsSection from '../../organisms/ProjectsSection/ProjectsSection'
+import SkillsSection from '../../organisms/SkillsSection/SkillsSection'
+import ContactSection from '../../organisms/ContactSection/ContactSection'
 
-function HomePage() {
+export default function HomePage({ category, onCategory }) {
   return (
-    <MainLayout>
+    <>
       <HeroSection />
+      <ProjectsSection category={category} onCategory={onCategory} />
       <AboutSection />
-      <ProjectsSection />
       <SkillsSection />
       <ExperienceSection />
       <ContactSection />
-    </MainLayout>
-  );
+    </>
+  )
 }
-
-export default HomePage;

@@ -1,7 +1,4 @@
-// Importar mapeos de iconos desde skills.js
-import { techIconsMap, patternIconsMap } from './skills.js';
-
-// Importar imágenes locales de proyectos
+import notariaCover from '../assets/img/projects/web/notaria178/notaria.webp';
 import vaultDocCover from '../assets/img/projects/web/estancias/VaultDoc.webp';
 import vixelCover from '../assets/img/projects/web/vixel/vixel.webp';
 import geovaCover from '../assets/img/projects/web/geova/GEOVA.webp';
@@ -39,7 +36,6 @@ import splitmeet9 from '../assets/img/projects/movil/splitmeet/splitmeet9.webp';
 // Mobile Sebwave
 import sebwaveDash from '../assets/img/projects/movil/sebwave/dash.webp';
 import sebwaveLogin from '../assets/img/projects/movil/sebwave/login.webp';
-import sebwaveMap from '../assets/img/projects/movil/sebwave/map.webp';
 import sebwaveAlerts from '../assets/img/projects/movil/sebwave/alerts.webp';
 import sebwaveNew from '../assets/img/projects/movil/sebwave/new.webp';
 
@@ -61,31 +57,16 @@ import cineradarRecomForm from '../assets/img/projects/movil/cineradar/recom-for
 import cineradarResult from '../assets/img/projects/movil/cineradar/result.webp';
 import cineradarResult2 from '../assets/img/projects/movil/cineradar/result-2.webp';
 
-// Función auxiliar para generar URLs de devicons
-const devIcon = (name) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
-
-const createTechIcon = (name) => ({
-  name,
-  icon: techIconsMap[name.toLowerCase()] || devIcon(name.toLowerCase()) // Usa icon local si existe, sino devicon
-});
-
-const createPatternIcon = (name) => ({
-  name,
-  icon: patternIconsMap[name.toLowerCase()] || 'https://via.placeholder.com/40?text=' + name.toLowerCase() // Usa icon si existe, sino placeholder
-});
-
 export const webProjects = [
   {
     id: 'notaria-178',
-    title: 'NOTARÍA 178',
-    shortDescription: 'Plataforma de gestión operativa con VPN',
-    description:
-      'Plataforma web diseñada para la gestión operativa de una notaría. Con un servidor local configurado con VPN Tailscale para acceso remoto cifrado desde sucursales y sistema avanzado de gestión con control de acceso.',
-    problem:
-      'La notaría a menudo enfrenta problemas para llevar un control eficiente de sus operaciones, especialmente al gestionar múltiples sucursales y garantizar la seguridad de los datos sensibles.',
-    myJob:
-      'Lideré el diseño de identidad visual y la experiencia de usuario, optimizando la interfaz para facilitar la gestión operativa. Generé todos los assets visuales necesarios para la plataforma.',
+    title: 'Notaría 178',
+    shortDescription: 'Gestión de documentos y trámites notariales',
+    description: 'Un sistema web para coordinar el trabajo entre sucursales. El servidor local permite acceso remoto a través de Tailscale y registra las acciones de cada usuario.',
+    problem: 'Cada sucursal necesita consultar los mismos expedientes, pero los permisos cambian según la persona y su responsabilidad.',
+    myJob: 'Lideré la identidad visual y el diseño de la interfaz. Desarrollé el frontend de las vistas operativas y trabajé en la actualización de datos en tiempo real.',
     images: [
+      notariaCover,
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1778213844/n01_w0hdn0.png",
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1778213844/n02_p3pfch.png",
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1778213843/n03_dmrxv1.png",
@@ -121,11 +102,10 @@ export const webProjects = [
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1778213833/n30_jgfn5x.png",
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1778213833/n31_f8fmnv.png"
     ],
-    github: "https://github.com/AlleksDev/Notaria178.git",
-    demo: '#',
+    github: "https://github.com/AlleksDev/Notaria178",
     tags: ['Arquitectura de Red', 'Full Stack', 'VPN'],
-    technologies: [ 'Affinity', 'Figma', 'TypeScript', 'React', 'Go', 'PostgreSQL', 'Redis', 'Firebase', 'Docker', 'Tailscale'].map(createTechIcon),
-    designPatterns: ['WebSocket', 'Arquitectura Hexagonal', 'MVVM', 'Atomic Design'].map(createPatternIcon),
+    technologies: [ 'Affinity', 'Figma', 'TypeScript', 'React', 'Go', 'PostgreSQL', 'Redis', 'Firebase', 'Docker', 'Tailscale'],
+    designPatterns: ['WebSocket', 'Arquitectura Hexagonal', 'MVVM', 'Atomic Design'],
     mainFeatures: [
       'Gestión operativa y administrativa integral',
       'Gestión centralizada de documentos',
@@ -133,19 +113,16 @@ export const webProjects = [
       'Sistema completo de auditoría',
       'Acceso remoto seguro con VPN Tailscale'
     ],
-    color: '#ffb800',
+    color: '#a23636',
     type: 'web'
   },
   {
     id: 'vaultdoc-vd',
-    title: 'VAULTDOC-VD',
-    shortDescription: 'Plataforma de seguridad empresarial',
-    description:
-      'Plataforma de seguridad para la gestión segura de archivos gubernamentales. Incluye subida de archivos y encriptación de extremo a extremo, además de auditoría completa.',
-    problem:
-      'Las instituciones gubernamentales necesitan una plataforma confiable para almacenar y gestionar documentos sensibles con conformidad de seguridad de nivel empresarial.',
-    myJob:
-      'Realicé mantenimiento correctivo y perfectivo en la plataforma, optimizando la experiencia de usuario y agregando nuevas funcionalidades. Implementé mejoras en la interfaz para facilitar la gestión de archivos y auditorías.',
+    title: 'VaultDoc-VD',
+    shortDescription: 'Archivo digital para Torre Chiapas',
+    description: 'Una plataforma de gestión documental para la Sociedad Operadora de la Torre Chiapas. Permite digitalizar, consultar y auditar archivos por departamento.',
+    problem: 'El equipo necesitaba pasar de documentos físicos a un archivo digital con imágenes legibles, permisos por rol y registro de accesos.',
+    myJob: 'Mejoré los flujos de carga y auditoría. Implementé módulos de visión por computadora con OpenCV para corregir la perspectiva de los escaneos y facilitar su lectura.',
     images: [
       vaultDocCover,
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1777673444/VaultDoc_pmwuov.jpg",
@@ -168,12 +145,11 @@ export const webProjects = [
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1777673444/VaultDoc3_yfq4zj.jpg",
       "https://res.cloudinary.com/dahkwcslh/image/upload/v1777673459/VaultDoc5_gyndtp.jpg"
     ],
-    github: "https://github.com/AnabelenScript/VaultDoc-VD.git",
-    demo: "#",
+    github: "https://github.com/AnabelenScript/VaultDoc-VD",
     mainTag: 'Gubernamental',
     tags: ['Ciberseguridad', 'Encriptación', 'Back-End'],
-    technologies: ['TypeScript', 'Angular', 'Go', 'Python', 'OpenCV', 'PostgreSQL', 'Redis', 'Docker'].map(createTechIcon),
-    designPatterns: ['MVVM', 'Arquitectura Hexagonal', 'Procesamiento de imágenes'].map(createPatternIcon),
+    technologies: ['TypeScript', 'Angular', 'Go', 'Python', 'OpenCV', 'PostgreSQL', 'Redis', 'Docker'],
+    designPatterns: ['MVVM', 'Arquitectura Hexagonal', 'Procesamiento de imágenes'],
     mainFeatures: [
       'Encriptación de extremo a extremo AES-256',
       'Acceso seguro por roles',
@@ -182,26 +158,22 @@ export const webProjects = [
       'Auditoría completa de accesos',
       'Cumplimiento de estándares de seguridad'
     ],
-    color: '#ffb800',
+    color: '#82d6c3',
     type: 'web'
   },
   {
     id: 'vixel-1',
-    title: 'VIXEL',
-    shortDescription: 'Plataforma descentralizada Web3 para torneos',
-    description:
-      'Plataforma descentralizada Web3 enfocada a la creación de torneos y streaming para videojuegos. Integra Blockchain para garantizar transparencia y seguridad de los usuarios. Este proyecto ganó el primer lugar en un hackathon a nivel estatal y el segundo lugar a nivel internacional en la categoría avanzada.',
-    problem:
-      'Los torneos competitivos de videojuegos a menudo enfrentan problemas de transparencia, seguridad y centralización, lo que genera desconfianza en los participantes y puede afectar la integridad del torneo.',
-    myJob:
-      'Responsable de la dirección creativa completa, incluyendo branding, diseño de interfaz y producción de todos los assets visuales. Optimicé los gráficos para garantizar rendimiento sin comprometer la calidad visual.',
+    title: 'Vixel',
+    shortDescription: 'Torneos y streaming de videojuegos en Vara',
+    description: 'Una plataforma de torneos y transmisiones en la red de Vara. Con Vixel ganamos el primer lugar en el hackathon de Chiapas y el segundo internacional en la categoría avanzada.',
+    problem: 'Para participar en un torneo, los jugadores necesitan entender las reglas, seguir la partida y comprobar cómo se reparten las recompensas.',
+    myJob: 'Dirigí la identidad, diseñé la experiencia y desarrollé el frontend con el equipo. Dibujé y optimicé los gráficos del juego para que conservaran su detalle en pantalla.',
     images: [vixelCover],
-    github: "https://github.com/JosephAntonyDev/Vixel-Torn.git",
-    demo: "#",
-    mainTag: '2do Lugar Internacional',
+    github: "https://github.com/JosephAntonyDev/Vixel-Torn",
+    mainTag: '2.º lugar internacional',
     tags: ['Web3', 'Game Assets', 'UX/UI'],
-    technologies: [ 'PixelStudio','Affinity', 'Figma', 'TypeScript', 'React', 'Nodejs', 'Rust', 'Vara'].map(createTechIcon),
-    designPatterns: ['Web3', 'Blockchain', 'MVC', 'Smart Contracts'].map(createPatternIcon),
+    technologies: [ 'PixelStudio','Affinity', 'Figma', 'TypeScript', 'React', 'Node.js', 'Rust', 'Vara'],
+    designPatterns: ['Web3', 'Blockchain', 'MVC', 'Smart Contracts'],
     mainFeatures: [
       'Videojuegos originales con assets personalizados',
       'Torneos descentralizados con blockchain',
@@ -209,28 +181,25 @@ export const webProjects = [
       'Wallets y pagos en criptomonedas',
       'Assets optimizados de alta calidad',
     ],
-    color: '#ffb800',
+    color: '#442570',
     type: 'web'
   },
   {
     id: 'geova',
-    title: 'GEOVA',
-    shortDescription: 'Solución IoT para medición de terrenos',
-    description:
-      'Solución avanzada para medición de terrenos que incorpora un dispositivo IoT. El dispositivo se conecta a una interfaz web responsiva que muestra datos de medición en tiempo real, con calibración automática del sensor y exportación de datos en múltiples formatos.',
-    problem:
-      'Los agrimensores enfrentan limitaciones en precisión y portabilidad de herramientas de medición, las herramientas existentes son voluminosas, costosas y complicadas de usar.',
-    myJob:
-      'Diseñé la interfaz web responsiva para visualizar datos de medición. Arquitecturé los circuitos del dispositivo IoT y realicé el modelado 3D de la carcasa para el dispositivo IOT, considerando factores ergonómicos y de durabilidad. Documenté procesos de calidad y planeación estratégica, asegurando la viabilidad técnica del producto.',
+    title: 'Geova',
+    shortDescription: 'Medición de terrenos con sensores IoT',
+    description: 'Un instrumento portátil envía mediciones del terreno a una interfaz web. El usuario puede ver los datos en tiempo real y exportarlos para trabajar con ellos después.',
+    problem: 'El reto era integrar el sensor, la carcasa y la lectura de datos en un equipo fácil de transportar y consultar en campo.',
+    myJob: 'Diseñé la interfaz de medición y los circuitos del dispositivo. Modelé la carcasa en 3D para su fabricación y documenté los procesos de calidad.',
     images: [
       geovaCover,
       "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_920/v1779014412/Geova_bmiwj1.jpg"
     ],
-    github: "https://github.com/AnabelenScript/Geova_Frontend.git",
+    github: "https://github.com/AnabelenScript/Geova_Frontend",
     demo: "https://geova-frontend-tan.vercel.app/",
     tags: ['IoT', '3D Design', 'Hardware'],
-    technologies: ['Figma', 'TypeScript', 'Angular', 'Python', 'Go', 'RabbitMQ', 'Docker', 'RaspberryPi', 'ESP32', 'solidworks', 'Blender'].map(createTechIcon),
-    designPatterns: ['IOT', 'WebSocket',  'MVVM', 'Arquitectura hexagonal'].map(createPatternIcon),
+    technologies: ['Figma', 'TypeScript', 'Angular', 'Python', 'Go', 'RabbitMQ', 'Docker', 'RaspberryPi', 'ESP32', 'solidworks', 'Blender'],
+    designPatterns: ['IOT', 'WebSocket',  'MVVM', 'Arquitectura hexagonal'],
     mainFeatures: [
       'Dispositivo IoT portátil y preciso',
       'Dashboard web en tiempo real',
@@ -238,73 +207,64 @@ export const webProjects = [
       'Calibración automática de sensores',
       'Exportación de datos en múltiples formatos'
     ],
-    color: '#ffb800',
+    color: '#c3bba5',
     type: 'web'
   },
   {
     id: 'frimeet',
-    title: 'FRIMEET',
-    shortDescription: 'Plataforma de descubrimiento de lugares',
-    description:
-      'Plataforma de recomendaciones inteligente que ayuda a los usuarios a encontrar lugares perfectos para visitar.',
-    problem:
-      'Los usuarios tenían dificultades para encontrar nuevos lugares basados en sus preferencias y presupuesto y se pongan de acuerdoi para elegir un lugar en grupo.',
-    myJob:
-      'Desarrollé la identidad visual completa del proyecto. Diseñé la interfaz de usuario centrada en la experiencia, implementé la lógica de recomendación y realicé la integración con el SDK MercadoPago para pagos seguros.',
+    title: 'Frimeet',
+    shortDescription: 'Recomendaciones de lugares para salir en grupo',
+    description: 'Una aplicación web que sugiere lugares para salir con amigos según sus gustos y presupuesto.',
+    problem: 'Elegir un lugar en grupo exige conciliar preferencias distintas sin rebasar el presupuesto de cada persona.',
+    myJob: 'Creé la identidad y diseñé las pantallas. Implementé la lógica de recomendación e integré el SDK de Mercado Pago.',
     images: [
-      "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_920/v1778984455/LandingPage_w5bh98.png",
       frimeetCover,
+      "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_920/v1778984455/LandingPage_w5bh98.png",
     ],
-    github: "https://github.com/AlleksDev/Frimeet.git",
+    github: "https://github.com/AlleksDev/Frimeet",
     demo: "https://frimeet.app/",
     tags: ['Front-End', 'MercadoPago', 'UX/UI'],
-    technologies: ['Figma', 'Angular', 'Typescript', 'Nodejs', 'MongoDB', 'Express', 'PostgreSQL'].map(createTechIcon),
-    designPatterns: ['MVC', 'Atomic design'].map(createPatternIcon),
+    technologies: ['Figma', 'Angular', 'TypeScript', 'Node.js', 'MongoDB', 'Express', 'PostgreSQL'],
+    designPatterns: ['MVC', 'Atomic design'],
     mainFeatures: [
       'Recomendaciones personalizadas de lugares',
       'Integración segura de pagos con MercadoPago',
       'Filtros avanzados por preferencia y presupuesto',
       'Sistema de calificaciones y reviews'
     ],
-    color: '#ffb800',
+    color: '#ffc633',
     type: 'web'
   },
   {
     id: 'coiners-drift',
-    title: 'COINERS DRIFT',
-    shortDescription: 'Plataforma de entretenimiento recreativo',
-    description:
-      'Plataforma Web3 de entretenimiento recreativo que redefine la experiencia de juego. Su diseño busca la desestimulación activa para aliviar el estrés e implementa un sistema de recompensas con tokens por medio de blockchain. Este proyecto fue el tercer lugar del Hackathon Tech Sin Fronteras 2023.',
-    problem:
-      'Los usuarios suelen jugar para relajarse, pero en muchas ocasiones, las opciones disponibles pueden llegar a aumentar su estrés o sobreestimularlos.',
-    myJob:
-      'Lideré la conceptualización del proyecto desde cero, realizando investigación de mercado. Responsable del diseño completo de wireframes, mockups y assets necesarios, definiendo la estructura de información y flujos de usuario.',
+    title: 'Coiners Drift',
+    shortDescription: 'Juego de pausa activa con recompensas digitales',
+    description: 'Un juego con recompensas en la red de Vara, pensado para sesiones breves. El equipo obtuvo el tercer lugar en Tech Sin Fronteras 2023.',
+    problem: 'Muchas personas buscan descansar cuando juegan. Un exceso de estímulos y decisiones puede dificultar esa pausa.',
+    myJob: 'Investigué juegos similares, tracé los flujos de navegación y produje los prototipos y gráficos. También participé en la implementación del frontend.',
     images: [],
-    github: "https://github.com/AleoshGG/Coiners_Drift.git",
+    github: "https://github.com/AleoshGG/Coiners_Drift",
     demo: "https://richiecast07.github.io/Coiners_Drift_Demo/",
-    mainTag: '3er Lugar Hackathon',
+    mainTag: '3.er lugar en hackathon',
     tags: ['UX/UI', 'Front-End', 'Wireframing'],
-    technologies: ['PixelStudio', 'Figma', 'HTML5', 'JavaScript', 'CSS3'].map(createTechIcon),
-    designPatterns: ['Web3', 'Blockchain', 'MVC'].map(createPatternIcon),
+    technologies: ['PixelStudio', 'Figma', 'HTML5', 'JavaScript', 'CSS3'],
+    designPatterns: ['Web3', 'Blockchain', 'MVC'],
     mainFeatures: [
       'Interfaz intuitiva de juego relajante',
       'Mecánicas de desestresamiento activo',
       'Sistema de progresión personalizado',
       'Animaciones fluidas y responsivas'
     ],
-    color: '#ffb800',
+    color: '#291b44',
     type: 'web'
   },
   {
     id: 'crehor',
-    title: 'CREHOR',
-    shortDescription: 'Plataforma para generación de horarios escolares',
-    description:
-      'Plataforma web para la generación de horarios escolares. Utiliza algoritmos de optimización para crear horarios eficientes y equilibrados, considerando restricciones como disponibilidad de profesores y grupos.',
-    problem:
-      'La generación de horarios escolares manualmente es un proceso tedioso y propenso a errores, lo que afecta la eficiencia y el bienestar de los estudiantes y docentes, que pueden sufrir por la falta de organización en estos procesos.',
-    myJob:
-      'Conceptualicé el sistema de generación de horarios, diseñé e implementé la interfaz de usuario, desarrollé el Back-End completo junto con la integración con bases de datos y desplegué la plataforma en un entorno de producción.',
+    title: 'Crehor',
+    shortDescription: 'Generación de horarios escolares',
+    description: 'Una herramienta web que propone horarios a partir de la disponibilidad de profesores, materias y grupos.',
+    problem: 'Organizar las clases a mano hace difícil detectar si dos grupos necesitan al mismo profesor a la misma hora.',
+    myJob: 'Diseñé el proceso de generación y desarrollé tanto la interfaz como el backend. Integré la base de datos y desplegué la plataforma.',
     images: [
       crehorCover,
       crehorDash,
@@ -320,68 +280,58 @@ export const webProjects = [
       crehorModalDelete,
       crehorNone
     ],
-    github: "https://github.com/AlleksDev/Crehor.git",
-    demo: "#",
+    github: "https://github.com/AlleksDev/Crehor",
     tags: ['UX/UI', 'Full-Stack', 'DevOps'],
-    technologies: [ 'Figma', 'TypeScript', 'Angular', 'JavaScript', 'Nodejs', 'Express', 'AWS', 'MySQL',].map(createTechIcon),
-    designPatterns: ['MVC', 'Rutas protegidas', 'Autenticación'].map(createPatternIcon),
+    technologies: [ 'Figma', 'TypeScript', 'Angular', 'JavaScript', 'Node.js', 'Express', 'AWS', 'MySQL',],
+    designPatterns: ['MVC', 'Rutas protegidas', 'Autenticación'],
     mainFeatures: [
       'Generación automática de horarios con algoritmos de optimización',
       'Gestión de restricciones y preferencias',
       'Gestión de horarios, grupos y profesores',
       'Navegación de rutas protegidas y autenticación de usuarios'
     ],
-    color: '#ffb800',
+    color: '#7086dd',
     type: 'web'
   },
-  //Falta corregir Jessy, OptaStek, Arte digital
 ];
 
 // Proyectos Mobile
 export const mobileProjects = [
   {
     id: 'sebwave',
-    title: 'Sebwave',
-    shortDescription: 'App para monitoreo y predicción de tráfico con IA',
-    description:
-      'Aplicación que permite obtener información en tiempo real sobre las condiciones del tráfico en la ciudad, utilizando un dispositivo IoT para monitorear el tráfico y gestionar los estados de todos los semáforos por medio de modelos predictivos de IA, además de una plataforma web para visualizar los datos y gestionar rutas de manera inteligente.',
-    problem:
-      'Los semáforos de tiempo fijo generan congestionamiento innecesario, emisiones evitables y retrasos en emergencias médicas que cuestan vidas.',
-    myJob:
-      'Participé en la conceptualización del proyecto, diseñé la interfaz de usuario completa, asegurando una experiencia fluida y fácil para los usuarios, además de dirigir el diseño de la carcasa para el dispositivo IoT.',
+    title: 'SebWave',
+    shortDescription: 'Predicción del tráfico urbano con IA',
+    description: 'Un sistema de movilidad que combina sensores en los cruces, predicción local y una aplicación Android para consultar el tráfico. Lo presentamos en Talent Land 2026.',
+    problem: 'Los ciclos fijos de los semáforos responden mal a las variaciones del tráfico y al paso de vehículos de emergencia.',
+    myJob: 'Diseñé y desarrollé la aplicación móvil en tiempo real. Trabajé en la integración de sensores con Arduino UNO Q y dirigí el diseño de la carcasa del dispositivo.',
     images: [
       sebwaveDash,
       sebwaveLogin,
-      sebwaveMap,
       sebwaveAlerts,
       sebwaveNew
     ],
-    github: "https://github.com/AnabelenScript/SebWave.git",
-    demo: "#",
+    github: "https://github.com/AnabelenScript/SebWave",
     mainTag: 'Talent Land 2026',
     tags: ['Android', 'IoT', 'UX/UI'],
-    technologies: ['Figma', 'Kotlin', 'Android', 'JetpackCompose', 'Go', 'PostgreSQL', 'Firebase', 'AWS', 'C', 'Arduino UNOQ'].map(createTechIcon),
-    designPatterns: ['IoT', 'WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID', 'Clean Architecture'].map(createPatternIcon),
+    technologies: ['Figma', 'Kotlin', 'Android', 'Jetpack Compose', 'Go', 'PostgreSQL', 'Firebase', 'AWS', 'C', 'Arduino UNOQ'],
+    designPatterns: ['IoT', 'WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID', 'Clean Architecture'],
     mainFeatures: [
       'Integración con hardware para monitoreo de condiciones de tráfico',
-      'Modelo de prediccion de tráfico en tiempo real',
+      'Modelo de predicción de tráfico en tiempo real',
       'Gestión inteligente de rutas para evitar tráfico',
       'Gestión de semáforos en la ciudad',
       'Detección de vehículos con alta prioridad (ambulancias, bomberos)'
     ],
-    color: '#ffb800',
+    color: '#afdb83',
     type: 'mobile'
   },
   {
     id: 'splitmeet',
-    title: 'SPLITMEET',
-    shortDescription: 'App para gestión de gastos compartidos',
-    description:
-      'Aplicación que facilita la organización de gastos compartidos en salidas con amigos, familia o pareja. Divide las cuentas según el método elegidopor el usuario y mantiene un historial claro de los gastos grupales.',
-    problem:
-      'Dividir los gastos en salidas grupales puede ser complicado y generar confusión o malentendidos, especialmente cuando se trata de diferentes métodos de división y la necesidad de mantener un registro claro de quién debe qué a quién.',
-    myJob:
-      'Diseñé la interfaz de usuario completa, implementé las funcionalidades en Kotlin, implementé uso de hardware y persistencia de datos local por medio de Rooms, asegurando una experiencia fluida y fácil de usar para los usuarios.',
+    title: 'SplitMeet',
+    shortDescription: 'Reparto de gastos entre amigos',
+    description: 'Una aplicación Android para dividir cuentas, revisar gastos compartidos y saber quién le debe a quién.',
+    problem: 'Cuando no todos consumen lo mismo, dividir el total en partes iguales genera confusión y resulta difícil reconstruir los pagos.',
+    myJob: 'Diseñé las vistas y programé los métodos de reparto en Kotlin. Integré la persistencia local con Room para conservar el historial en el teléfono.',
     images: [
       splitmeetCover,
       splitmeet0,
@@ -395,30 +345,26 @@ export const mobileProjects = [
       splitmeet8,
       splitmeet9
     ],
-    github: "https://github.com/AlleksDev/SplitMeet.git",
-    demo: "#",
+    github: "https://github.com/AlleksDev/SplitMeet",
     tags: ['Android', 'Finanzas', 'UX/UI'],
-    technologies: ['Figma', 'Kotlin', 'Android', 'JetpackCompose', 'Go', 'PostgreSQL', 'Rooms', 'Firebase', 'AWS', 'Hilt'].map(createTechIcon),
-    designPatterns: ['WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID', 'Clean Architecture'].map(createPatternIcon),
+    technologies: ['Figma', 'Kotlin', 'Android', 'Jetpack Compose', 'Go', 'PostgreSQL', 'Room', 'Firebase', 'AWS', 'Hilt'],
+    designPatterns: ['WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID', 'Clean Architecture'],
     mainFeatures: [
       'Algoritmo inteligente de división de gastos',
       'Historial detallado de transacciones',
       'Liquidación automática de deudas',
       'Notificaciones de pagos pendientes'
     ],
-    color: '#ffb800',
+    color: '#e89750',
     type: 'mobile'
   },
   {
     id: 'scoreup',
     title: 'ScoreUp',
-    shortDescription: 'App de productividad académica gamificada',
-    description:
-      'Aplicación diseñada para ayudar a estudiantes a organizar sus retos de estudio. Permite crear metas, hacer seguimiento del progreso propio y de sus compañeros en tiempo real para mantener la motivación académica de forma gamificada.',
-    problem:
-      'Los estudiantes luchan con la motivación y la organización del estudio, a menudo se sienten abrumados por la cantidad de tareas y la falta de un sistema efectivo para seguir su progreso, lo que puede llevar a la procrastinación y al estrés académico.',
-    myJob:
-      'Diseñé el sistema de gamificación y las interfaces. Desarrollé y desplegué la API para el seguimiento de progreso en tiempo real y la lógica de ranking, implementando funcionalidades de interacción social entre usuarios.',
+    shortDescription: 'Retos y seguimiento del progreso académico',
+    description: 'Una aplicación que convierte las metas de estudio en retos compartidos. Permite seguir el progreso personal y el del grupo en tiempo real.',
+    problem: 'Una lista larga de tareas dice poco sobre lo que ya se ha conseguido. Quería que los estudiantes pudieran reconocer sus avances y compartirlos.',
+    myJob: 'Diseñé las interfaces y las reglas de puntos y logros. Desarrollé y desplegué la API que registra el progreso y actualiza las clasificaciones.',
     images: [
       scoreupLogin,
       scoreupDash,
@@ -430,11 +376,10 @@ export const mobileProjects = [
       scoreupCreate,
       scoreupSpinner
     ],
-    github: "https://github.com/AlleksDev/ScoreUp_API.git",
-    demo: "#",
+    github: "https://github.com/AlleksDev/ScoreUp_API",
     tags: ['Android', 'Productividad', 'UX/UI'],
-    technologies: ['Kotlin', 'Android', 'JetpackCompose', 'Hilt', 'Go', 'AWS'].map(createTechIcon),
-    designPatterns: ['WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID'].map(createPatternIcon),
+    technologies: ['Kotlin', 'Android', 'Jetpack Compose', 'Hilt', 'Go', 'AWS'],
+    designPatterns: ['WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID'],
     mainFeatures: [
       'Sistema de gamificación por puntos y logros',
       'Creación de metas y retos personalizados',
@@ -442,19 +387,16 @@ export const mobileProjects = [
       'Seguimiento de progreso en tiempo real',
       'Estadísticas detalladas de estudio'
     ],
-    color: '#ffb800',
+    color: '#58ceb3',
     type: 'mobile'
   },
   {
     id: 'cineradar',
     title: 'CineRadar',
-    shortDescription: 'App móvil de recomendación de películas',
-    description:
-      'Aplicación móvil que recomienda películas personalizadas según los gustos del usuario. Implementa algoritmos de recomendación y una interfaz intuitiva para descubrir nuevo contenido cinematográfico.',
-    problem:
-      'Con frecuencia, elegir una película para ver puede ser abrumador debido a la gran cantidad de opciones disponibles, esto puede generar estrés y dificultar la toma de decisiones para los usuarios, e incluso conllevar a discusiones al elegir en grupo.',
-    myJob:
-      'Diseñé la interfaz de usuario intuitiva. Implementé algoritmo de recomendación colaborativo y desarrollé la lógica de filtrado y búsqueda con integración a APIs de películas ya existentes.',
+    shortDescription: 'Recomendación personalizada de películas',
+    description: 'Una aplicación para descubrir películas a partir de las preferencias de cada persona y de las valoraciones de usuarios con gustos similares.',
+    problem: 'Con miles de títulos disponibles, encontrar una película para ver en grupo puede tomar más tiempo del esperado.',
+    myJob: 'Diseñé la interfaz, implementé el filtrado colaborativo y conecté la búsqueda con la API de TMDB.',
     images: [
       cineradarHome,
       cineradarRecomForm,
@@ -462,21 +404,19 @@ export const mobileProjects = [
       cineradarResult,
       cineradarResult2
     ],
-    github: "https://github.com/AlleksDev/CineRadar.git",
-    demo: "#",
+    github: "https://github.com/AlleksDev/CineRadar",
     tags: ['Android', 'Kotlin', 'API Integrations'],
-    technologies: ['kotlin', 'Android', 'JetpackCompose', 'TMDB API'].map(createTechIcon),
-    designPatterns: ['MVVM', 'Factory Pattern', 'SOLID', 'ViewModel'].map(createPatternIcon),
+    technologies: ['Kotlin', 'Android', 'Jetpack Compose', 'TMDB API'],
+    designPatterns: ['MVVM', 'Factory Pattern', 'SOLID', 'ViewModel'],
     mainFeatures: [
       'Algoritmo de recomendación colaborativo',
       'Búsqueda avanzada de películas',
       'Lista de películas recientemente agregadas',
       'Integración con APIs de cine'
     ],
-    color: '#ffb800',
+    color: '#edd061',
     type: 'mobile'
   },
-  //Aqui falta Sebwave, Frimeet, etc
 ];
 
 // Proyectos Ilustración
@@ -484,50 +424,42 @@ export const illustrationProjects = [
   {
     id: 'entre-senas-palabras',
     title: 'Entre Señas y Palabras',
-    shortDescription: 'Cuadernillo ilustrado de LSM',
-    description:
-      'Cuadernillo ilustrado para el aprendizaje de Lengua de Señas Mexicana (LSM). Responsable parcial de la ilustración del proyecto, creando recursos visuales accesibles para facilitar la comunicación inclusiva.',
-    problem:
-      'Falta de recursos visuales educativos accesibles para el aprendizaje de LSM. Se requiere material ilustrado que fuera inclusivo, claro y pedagógicamente efectivo.',
-    myJob:
-      'Creé ilustraciones detalladas de cada seña, asegurando precisión anatómica y claridad pedagógica con el asesoramiento de expertos en LSM.',
+    shortDescription: 'Cuadernillo de Lengua de Señas Mexicana',
+    description: 'Un cuadernillo ilustrado para el aprendizaje de Lengua de Señas Mexicana (LSM).',
+    problem: 'La posición de cada dedo y la orientación de la mano cambian el significado de una seña. El material necesita mostrar esas diferencias con claridad.',
+    myJob: 'Ilustré parte del cuadernillo con el acompañamiento de especialistas en LSM. Revisé con ellos la anatomía y la legibilidad de los gestos.',
     images: [],
-    link: '#',
     tags: ['Ilustración', 'Editorial', 'Educativo'],
-    technologies: ['Figma', 'Affinity', 'Google Drive'].map(createTechIcon),
-    designPatterns: ['Diseño editorial', 'Accesibilidad'].map(createPatternIcon),
+    technologies: ['Figma', 'Affinity', 'Google Drive'],
+    designPatterns: ['Diseño editorial', 'Accesibilidad'],
     mainFeatures: [
       'Ilustraciones inclusivas y accesibles',
       'Diagramación pedagógica optimizada',
       'Precisión anatómica en señas',
       'Recursos didácticos complementarios'
     ],
-    color: '#ffb800',
+    color: '#ffb1a9',
     type: 'illustration'
   },
    {
     id: 'videojuego-2d',
-    title: 'VIDEOJUEGO 2D EDUCATIVO',
-    shortDescription: 'Juego educativo para museo de ciencia',
-    description:
-      'Juego educativo 2D para el Museo Chiapas de Ciencia y Tecnología (MUCH) sobre la formación del cuerpo humano. Encargado de todos los assets visuales, sprites, frames y animaciones interactivas.',
-    problem:
-      'El museo requería una herramienta interactiva para educar a visitantes sobre la formación del cuerpo humano de manera lúdica y atractiva para todas las edades.',
-    myJob:
-      'Responsable de toda la dirección artística y producción visual. Creé diseños de personajes, ambientes, sprites y animaciones frame-by-frame. Optimicé assets para garantizar rendimiento.',
+    title: 'Human Game',
+    shortDescription: 'Ilustración y animación para el museo MUCH',
+    description: 'Un videojuego educativo en 2D sobre la formación del cuerpo humano para el Museo Chiapas de Ciencia y Tecnología (MUCH).',
+    problem: 'El museo buscaba explicar un proceso biológico a visitantes de distintas edades mediante una actividad participativa.',
+    myJob: 'Dirigí el arte, dibujé personajes y escenarios y animé los sprites cuadro a cuadro. Optimicé los recursos para que el juego pudiera reproducirlos con fluidez.',
     images: [game2dCover],
-    github: "https://github.com/JosephAntonyDev/Human_formation-Game.git",
-    demo: "#",
+    github: "https://github.com/JosephAntonyDev/Human_formation-Game",
     tags: ['Game Dev', 'Assets 2D', 'Animación'],
-    technologies: ['Gimp', 'PixelStudio', 'Figma', 'Python', 'PyGame'].map(createTechIcon),
-    designPatterns: ['Clean Architecture', '2D Game Development', 'Game Design'].map(createPatternIcon),
+    technologies: ['Gimp', 'PixelStudio', 'Figma', 'Python', 'PyGame'],
+    designPatterns: ['Clean Architecture', '2D Game Development', 'Game Design'],
     mainFeatures: [
       'Mecánicas educativas interactivas',
       'Animaciones frame-by-frame detalladas',
       'Niveles progresivos de dificultad',
       'Sistema de puntuación y logros'
     ],
-    color: '#ffb800',
+    color: '#7c70dc',
     type: 'illustration'
   },
 ];

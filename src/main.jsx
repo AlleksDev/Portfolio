@@ -3,17 +3,13 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-let storedTheme = null
-
+let theme = 'dark'
 try {
-  storedTheme = localStorage.getItem('portfolio-theme')
+  if (localStorage.getItem('portfolio-theme') === 'light') theme = 'light'
 } catch {
-  storedTheme = null
+  // Una sesión privada puede bloquear la persistencia del tema.
 }
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-
-document.documentElement.dataset.theme = storedTheme || systemTheme
-document.documentElement.classList.add('js')
+document.documentElement.dataset.theme = theme
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

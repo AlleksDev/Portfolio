@@ -1,119 +1,29 @@
-.project-card {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  cursor: pointer;
-  transition: all var(--transition-slow);
-  aspect-ratio: 1 / 1;
-  background: var(--color-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  outline: none;
-  border: 1px solid transparent;
+.work { min-width: 0 }
+.cover {
+  isolation: isolate; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1.55; border-radius: var(--brand-radius); background: var(--project-color);
+  container-type: inline-size;
 }
-
-.project-card:hover,
-.project-card:focus {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-red);
+.cover::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(145deg, #fff4, transparent 45%, #0003);
 }
-
-.project-card:focus {
-  border-color: var(--orange);
+.cover img { box-shadow: 0 3cqw 5cqw -1cqw #100f1255; transition: scale .55s cubic-bezier(.22,.75,.16,1) }
+.screen { width: 86%; border-radius: 1cqw }
+.game { width: 100%; height: 100%; object-fit: cover }
+.phone {
+  width: 24%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top;
+  border: .8cqw solid #161517; border-radius: 3.5cqw;
+  outline: 1px solid #ffffff66; transform: rotate(9deg);
 }
-
-.project-card__image-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: inherit;
-}
-
-.project-card__image {
-  height: 100%;
-  width: auto;
-  max-width: none;
-  object-fit: contain;
-  transition: transform var(--transition-slow);
-}
-
-.project-card:hover .project-card__image,
-.project-card:focus .project-card__image {
-  transform: scale(1.08);
-}
-
-.project-card__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--color-backdrop), var(--color-media-bg));
-  display: flex;
-  align-items: flex-end;
-  padding: 2rem;
-  opacity: 0;
-  transition: opacity var(--transition-slow);
-}
-
-.project-card:hover .project-card__overlay,
-.project-card:focus .project-card__overlay {
-  opacity: 1;
-}
-
-.project-card__content {
-  width: 100%;
-  transform: translateY(10px);
-  transition: transform var(--transition-normal);
-}
-
-.project-card:hover .project-card__content,
-.project-card:focus .project-card__content {
-  transform: translateY(0);
-}
-
-.project-card__title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--white);
-  margin: 0 0 0.75rem 0;
-  letter-spacing: -0.3px;
-}
-
-.project-card__desc {
-  font-size: 0.85rem;
-  color: var(--text-tertiary);
-  margin: 0 0 1.25rem 0;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.project-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--orange);
-  color: var(--white);
-  border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: var(--radius-md);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-normal);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-}
-
-.project-card__cta:hover,
-.project-card__cta:focus {
-  background: var(--orange-dim);
-  transform: translateX(4px);
-  outline: 2px solid var(--orange);
-  outline-offset: 2px;
-}
+.phone:first-child { margin-right: 4cqw; transform: translateY(14%) rotate(9deg) }
+.phone:last-child { margin-left: 4cqw; transform: translateY(-14%) rotate(9deg) }
+.work-info { display: flex; gap: 1rem; justify-content: space-between; padding-top: clamp(18px, 2vw, 32px); align-items: baseline }
+.work-info p { margin-top: .5rem; font-size: clamp(.95rem, 1.15vw, 1.2rem) }
+.work-info svg { flex: none; transition: transform .25s, color .25s }
+.work:is(:hover,:focus-visible) img { scale: 1.045 }
+.work:is(:hover,:focus-visible) svg { color: var(--accent); transform: translate(3px,-3px) }
+.type-cover { display: block; width: 80%; font: 800 14cqw/.92 var(--brand-display); letter-spacing: -.075em; transform: rotate(-9deg); color: #fff }
+.entre-senas-palabras .type-cover { color: var(--brand-deep); font: italic 600 13cqw/1 Georgia, serif; transform: none }
+.coiners-drift .type-cover { text-transform: uppercase; font-style: italic; text-shadow: .4cqw .5cqw #ff2e3e, .9cqw 1cqw #770d24 }
+.coiners-drift::before { background: repeating-radial-gradient(ellipse at 80% 105%, #da69e924 0 .3cqw, transparent .4cqw 3cqw) }

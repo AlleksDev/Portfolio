@@ -1,41 +1,17 @@
-import React from 'react';
-import './Footer.css';
-import logo from '../../../assets/logo.svg';
-import { useToast } from '../../../context/ToastContext';
+import { Link } from 'react-router-dom'
+import white from '../../../assets/relieve/alleks-ink.svg'
+import Icon from '../../atoms/Icon'
+import { profile } from '../../../data/profile'
+import './Footer.css'
 
-const Footer = () => {
-  const { showToast } = useToast();
-
-  const handleUnavailableLink = (e, platform) => {
-    e.preventDefault();
-    showToast(`El enlace a ${platform} no está disponible por ahora.`, 'info');
-  };
-
+export default function Footer() {
   return (
-    <footer>
-      <div>
-        <div className="footer-logo">
-          <img src={logo} alt="Logo de Alleks" />
-        </div>
-        <div className="footer-subtitle">FullStack - UX/UI Designer - Illustrator</div>
-      </div>
-      <div className="footer-copy">© 2026 Alleks. Todos los derechos reservados</div>
-      <div className="footer-follow">
-        <span>Sígueme</span>
-        <div className="footer-socials">
-          <a href="#linkedin" onClick={(e) => handleUnavailableLink(e, 'LinkedIn')} aria-label="LinkedIn (no disponible)">
-            <i className="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-          </a>
-          <a href="https://github.com/AlleksDev" target="_blank" rel="noopener noreferrer" aria-label="GitHub de AlleksDev">
-            <i className="fa-brands fa-github" aria-hidden="true"></i>
-          </a>
-          <a href="#instagram" onClick={(e) => handleUnavailableLink(e, 'Instagram')} aria-label="Instagram (no disponible)">
-            <i className="fa-brands fa-instagram" aria-hidden="true"></i>
-          </a>
-        </div>
+    <footer className="ink">
+      <div className="wrap">
+        <img alt="Alleks" src={white} width="108" height="25" />
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <Link className="round" to="/#hero" aria-label="Volver al inicio"><Icon name="arrow" className="up" /></Link>
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}

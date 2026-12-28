@@ -1,288 +1,89 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import "./ProjectGallery.css";
+import { useRef, useState } from 'react'
+import Icon from '../../atoms/Icon'
+import './ProjectGallery.css'
 
-const ProjectGallery = React.memo(function ProjectGallery({
-  images = [],
-  title = "Proyecto",
-  type = "web",
-}) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const transitionTimeoutRef = useRef(null);
-  const phoneScreenRef = useRef(null);
+function Slide({ src, alt }) {
+  const [error, setError] = useState(false)
+  if (error) return (
+    <div className="slide-error" role="status">
+      <p>No se pudo cargar esta captura.</p>
+      <button className="text-link" onClick={() => setError(false)}>Reintentar</button>
+    </div>
+  )
+  return <img src={src} alt={alt} onError={() => setError(true)} />
+}
 
-  const isMobile = type === "mobile";
-  const numImages = images.length;
-  const hasImages = numImages > 0;
+export default function ProjectGallery({ project }) {
+  const { images, title, type, color } = project
+  const [index, setIndex] = useState(0)
+  const modal = useRef(null)
+  const pointer = useRef(null)
+  const count = images.length
+  const move = delta => setIndex(current => (current + delta + count) % count)
+  const alt = title + ', captura ' + (index + 1) + ' de ' + count
 
-  // Reset index when images prop changes (e.g., navigating to another project)
-  useEffect(() => {
-    setCurrentIndex(0);
-    setPrevIndex(null);
-    setIsTransitioning(false);
-    if (phoneScreenRef.current) {
-      phoneScreenRef.current.scrollTop = 0;
-    }
-  }, [images]);
+  function navigate(event) {
+    if (event.key === 'ArrowRight') move(1)
+    if (event.key === 'ArrowLeft') move(-1)
+  }
 
-  // Preload next and previous images to ensure instant, flicker-free transitions
-  useEffect(() => {
-    if (numImages <= 1) return;
+  function expand() {
+    if (!modal.current.open) modal.current.showModal()
+  }
 
-    const indicesToPreload = [
-      (currentIndex + 1) % numImages,
-      (currentIndex - 1 + numImages) % numImages,
-      (currentIndex + 2) % numImages,
-    ];
+  // Tras un deslizamiento rápido, algunos navegadores omiten el siguiente clic táctil.
+  function expandOnRelease(event) {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return
+    const releasedOver = document.elementFromPoint(event.clientX, event.clientY)
+    if (event.currentTarget.contains(releasedOver)) expand()
+  }
 
-    indicesToPreload.forEach((idx) => {
-      const src = images[idx];
-      if (src) {
-        const img = new Image();
-        img.src = src;
-      }
-    });
-  }, [currentIndex, images, numImages]);
+  function swipe(event) {
+    if (!pointer.current) return
+    const dx = event.clientX - pointer.current.x
+    const dy = event.clientY - pointer.current.y
+    if (Math.abs(dx) > Math.max(42, Math.abs(dy))) move(dx < 0 ? 1 : -1)
+    pointer.current = null
+  }
 
-  const changeImage = useCallback((newIndex) => {
-    if (newIndex === currentIndex || numImages <= 1) return;
+  const slide = <div className="slide"
+    onPointerDown={e => { pointer.current = { x: e.clientX, y: e.clientY } }}
+    onPointerCancel={() => { pointer.current = null }}
+    onPointerUp={swipe}>
+    <Slide key={index} src={images[index]} alt={alt} />
+  </div>
 
-    if (transitionTimeoutRef.current) {
-      clearTimeout(transitionTimeoutRef.current);
-    }
-
-    setPrevIndex(currentIndex);
-    setCurrentIndex(newIndex);
-    setIsTransitioning(true);
-
-    if (phoneScreenRef.current) {
-      phoneScreenRef.current.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    transitionTimeoutRef.current = setTimeout(() => {
-      setIsTransitioning(false);
-      setPrevIndex(null);
-      transitionTimeoutRef.current = null;
-    }, 380);
-  }, [currentIndex, numImages]);
-
-  const handlePrevImage = useCallback(() => {
-    if (numImages <= 1) return;
-    const nextIdx = currentIndex === 0 ? numImages - 1 : currentIndex - 1;
-    changeImage(nextIdx);
-  }, [currentIndex, numImages, changeImage]);
-
-  const handleNextImage = useCallback(() => {
-    if (numImages <= 1) return;
-    const nextIdx = currentIndex === numImages - 1 ? 0 : currentIndex + 1;
-    changeImage(nextIdx);
-  }, [currentIndex, numImages, changeImage]);
-
-  // Keyboard navigation (ArrowLeft / ArrowRight)
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (numImages <= 1) return;
-      if (e.key === "ArrowLeft") {
-        handlePrevImage();
-      } else if (e.key === "ArrowRight") {
-        handleNextImage();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [numImages, handlePrevImage, handleNextImage]);
-
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (transitionTimeoutRef.current) {
-        clearTimeout(transitionTimeoutRef.current);
-      }
-    };
-  }, []);
+  const controls = count > 1 && (
+    <div className="slide-nav">
+      <button aria-label="Captura anterior" className="round" onClick={() => move(-1)}>
+        <Icon name="arrow" className="back" />
+      </button>
+      <span className="mono" role="status" aria-atomic="true"><span className="sr-only">Captura </span>{index + 1} / {count}</span>
+      <button aria-label="Captura siguiente" className="round" onClick={() => move(1)}>
+        <Icon name="arrow" />
+      </button>
+    </div>
+  )
 
   return (
-    <div
-      className={`project-gallery ${
-        isMobile ? "project-gallery--mobile" : "project-gallery--web"
-      }`}
-    >
-      {/* Top Header / Bar */}
-      {isMobile ? (
-        <div className="project-gallery__mobile-header">
-          <span className="project-gallery__device-badge">
-            <i className="fa-solid fa-mobile-screen-button"></i> App Móvil
-          </span>
-          {hasImages && numImages > 1 && (
-            <span className="project-gallery__counter">
-              {currentIndex + 1} / {numImages}
-            </span>
-          )}
-        </div>
-      ) : (
-        <div className="project-gallery__browser-bar">
-          <div className="project-gallery__browser-dots">
-            <span className="project-gallery__browser-dot project-gallery__browser-dot--red" />
-            <span className="project-gallery__browser-dot project-gallery__browser-dot--yellow" />
-            <span className="project-gallery__browser-dot project-gallery__browser-dot--green" />
-          </div>
-          {hasImages && numImages > 1 && (
-            <span className="project-gallery__counter">
-              {currentIndex + 1} / {numImages}
-            </span>
-          )}
-        </div>
-      )}
-
-      <div className="project-gallery__container">
-        {!hasImages ? (
-          <div className="project-gallery__coming-soon">
-            <i className="fa-solid fa-images"></i>
-            <h3>Próximamente más capturas</h3>
-            <p>Documentación visual de este proyecto en preparación.</p>
-          </div>
-        ) : isMobile ? (
-          /* Smartphone Showcase Mode */
-          <div className="project-gallery__mobile-stage">
-            {numImages > 1 && (
-              <button
-                type="button"
-                className="project-gallery__carousel-btn project-gallery__carousel-btn--prev project-gallery__carousel-btn--phone"
-                onClick={handlePrevImage}
-                aria-label="Imagen anterior"
-              >
-                <i className="fa-solid fa-chevron-left"></i>
-              </button>
-            )}
-
-            <div className="phone-mockup">
-              {/* Phone Outer Chassis / Bezel */}
-              <div className="phone-chassis">
-                {/* Phone Top Notch / Dynamic Island */}
-                <div className="phone-notch">
-                  <div className="phone-camera" />
-                  <div className="phone-speaker" />
-                </div>
-
-                {/* Phone Screen Viewport (Scrollable) */}
-                <div className="phone-screen" ref={phoneScreenRef}>
-                  <div className="phone-screen-content">
-                    {isTransitioning &&
-                      prevIndex !== null &&
-                      images[prevIndex] && (
-                        <img
-                          src={images[prevIndex]}
-                          alt=""
-                          aria-hidden="true"
-                          className="phone-screenshot phone-screenshot--outgoing"
-                        />
-                      )}
-
-                    <img
-                      src={images[currentIndex]}
-                      alt={`${title} - captura ${currentIndex + 1}`}
-                      className={`phone-screenshot ${
-                        isTransitioning
-                          ? "phone-screenshot--entering"
-                          : "phone-screenshot--active"
-                      }`}
-                      loading="eager"
-                    />
-                  </div>
-                </div>
-
-                {/* Phone Bottom Home Indicator */}
-                <div className="phone-home-bar" />
-              </div>
-            </div>
-
-            {numImages > 1 && (
-              <button
-                type="button"
-                className="project-gallery__carousel-btn project-gallery__carousel-btn--next project-gallery__carousel-btn--phone"
-                onClick={handleNextImage}
-                aria-label="Siguiente imagen"
-              >
-                <i className="fa-solid fa-chevron-right"></i>
-              </button>
-            )}
-          </div>
-        ) : (
-          /* Standard Web Browser Window Mode */
-          <div className="project-gallery__carousel-inner">
-            {numImages > 1 && (
-              <button
-                type="button"
-                className="project-gallery__carousel-btn project-gallery__carousel-btn--prev"
-                onClick={handlePrevImage}
-                aria-label="Imagen anterior"
-              >
-                <i className="fa-solid fa-chevron-left"></i>
-              </button>
-            )}
-
-            <div className="project-gallery__image-wrapper">
-              {/* Outgoing image during smooth crossfade */}
-              {isTransitioning && prevIndex !== null && images[prevIndex] && (
-                <img
-                  src={images[prevIndex]}
-                  alt=""
-                  aria-hidden="true"
-                  className="project-gallery__screenshot project-gallery__screenshot--outgoing"
-                />
-              )}
-
-              {/* Current active image */}
-              <img
-                src={images[currentIndex]}
-                alt={`${title} - captura ${currentIndex + 1}`}
-                className={`project-gallery__screenshot ${
-                  isTransitioning
-                    ? "project-gallery__screenshot--entering"
-                    : "project-gallery__screenshot--active"
-                }`}
-                loading="eager"
-              />
-            </div>
-
-            {numImages > 1 && (
-              <button
-                type="button"
-                className="project-gallery__carousel-btn project-gallery__carousel-btn--next"
-                onClick={handleNextImage}
-                aria-label="Siguiente imagen"
-              >
-                <i className="fa-solid fa-chevron-right"></i>
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Carousel pagination dots */}
-        {hasImages && numImages > 1 && (
-          <div
-            className={`project-gallery__dots ${
-              isMobile ? "project-gallery__dots--mobile" : ""
-            }`}
-          >
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className={`project-gallery__dot ${
-                  idx === currentIndex ? "project-gallery__dot--active" : ""
-                }`}
-                onClick={() => changeImage(idx)}
-                aria-label={`Ir a captura ${idx + 1}`}
-              />
-            ))}
-          </div>
-        )}
+    <section className={'gallery ' + type} aria-label={'Galería de ' + title}
+      style={{ '--project-color': color }} onKeyDown={navigate}>
+      {slide}
+      <div className="gallery-actions">
+        {controls}
+        <button className="round" onClick={expand} onPointerUp={expandOnRelease} aria-label="Ampliar captura">
+          <Icon name="expand" />
+        </button>
       </div>
-    </div>
-  );
-});
-
-export default ProjectGallery;
+      <dialog className="lightbox ink" ref={modal} aria-label={title}>
+        {slide}
+        <div className="gallery-actions">
+          {controls}
+          <button className="round" onClick={() => modal.current.close()} aria-label="Cerrar vista ampliada">
+            <Icon name="close" />
+          </button>
+        </div>
+      </dialog>
+    </section>
+  )
+}

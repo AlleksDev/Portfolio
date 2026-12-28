@@ -1,57 +1,38 @@
-import { useNavigate } from 'react-router-dom';
-import { getProjectImageUrl, getProjectPlaceholder } from '../../../utils/imageLoader';
-import './ProjectCard.css';
+import { Link } from 'react-router-dom'
+import Icon from '../../atoms/Icon'
+import './ProjectCard.css'
 
-function ProjectCard({ project }) {
-  const navigate = useNavigate();
-  const imageUrl = getProjectImageUrl(project);
-  const placeholderColor = getProjectPlaceholder(project);
-
-  const handleClick = () => {
-    navigate(`/project/${project.id}`);
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      handleClick();
-    }
-  };
-
-  return (
-    <div 
-      className="project-card" 
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      role="button"
-      tabIndex={0}
-      style={!imageUrl ? { backgroundColor: placeholderColor } : {}}
-    >
-      <div className="project-card__image-wrapper">
-        {/* Estructura lista para imagen - sin cargar imagen aún */}
-        {imageUrl && (
-          <img 
-            src={imageUrl} 
-            alt={project.title} 
-            className="project-card__image"
-            loading="lazy"
-          />
-        )}
-        <div className="project-card__overlay">
-          <div className="project-card__content">
-            <h3 className="project-card__title">{project.title}</h3>
-            <p className="project-card__desc">{project.shortDescription}</p>
-            <button 
-              className="project-card__cta"
-              type="button"
-              aria-label={`Ver detalles de ${project.title}`}
-            >
-              Ver proyecto →
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+const phoneShots = {
+  sebwave: [1, 0, 3],
+  cineradar: [1, 0, 3],
+  splitmeet: [2, 4, 7],
+  scoreup: [4, 1, 5],
 }
 
-export default ProjectCard;
+function Cover({ project }) {
+  const { id, title, images, type } = project
+  const shots = phoneShots[id]
+  if (!images.length) return <span className="type-cover">{title}</span>
+  if (shots) return shots.map(index =>
+    <img key={index} className="phone" src={images[index]} loading="lazy" alt="" />)
+
+  return <img loading="lazy" alt="" className={type === 'illustration' ? 'game' : 'screen'}
+    src={images[id === 'crehor' ? 1 : 0]} />
+}
+
+export default function ProjectCard({ project }) {
+  return (
+    <Link className="work" to={'/project/' + project.id}>
+      <div className={'cover ' + project.id} style={{ '--project-color': project.color }} aria-hidden="true">
+        <Cover project={project} />
+      </div>
+      <div className="work-info">
+        <div>
+          <h3>{project.title}</h3>
+          <p>{project.shortDescription}</p>
+        </div>
+        <Icon name="external" size={27} />
+      </div>
+    </Link>
+  )
+}

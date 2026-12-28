@@ -1,94 +1,47 @@
-import { useEffect, useState } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
-import HomePage from './components/pages/HomePage/HomePage';
-import ProjectDetailPage from './components/pages/ProjectDetailPage/ProjectDetailPage';
-import { ToastProvider } from './context/ToastContext';
-import './App.css';
+import { lazy, Suspense, useLayoutEffect, useState, useRef } from 'react'
+import { HashRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import HomePage from './components/pages/HomePage/HomePage'
+import MainLayout from './components/templates/MainLayout/MainLayout'
 
-function ScrollToTopAndAnimate() {
-  const location = useLocation();
-  const [scrollProgress, setScrollProgress] = useState(0);
+const ProjectDetailPage = lazy(() => import('./components/pages/ProjectDetailPage/ProjectDetailPage'))
 
-  useEffect(() => {
-    let frameId;
+function Portfolio() {
+  const { hash, pathname, key } = useLocation()
+  const navigation = useNavigationType()
+  const [category, setCategory] = useState('featured')
+  const positions = useRef(new Map())
 
-    const updateScrollProgress = () => {
-      const root = document.documentElement;
-      const scrollableHeight = root.scrollHeight - root.clientHeight;
-      const nextProgress = scrollableHeight > 0 ? root.scrollTop / scrollableHeight : 0;
+  useLayoutEffect(() => {
+    // Una URL escrita directamente puede compartir la clave "default" con otra sección.
+    const saved = positions.current.get(key + hash)
+    if (navigation === 'POP' && pathname === '/' && saved !== undefined) {
+      window.scrollTo(0, saved)
+      return
+    }
+    const target = document.getElementById(hash.slice(1)) || document.querySelector('main')
+    const animate = navigation === 'PUSH' && hash && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: animate ? 'smooth' : 'instant' })
+    if (key !== 'default') target.focus({ preventScroll: true })
+  }, [hash, key, navigation, pathname])
 
-      setScrollProgress(Math.min(Math.max(nextProgress, 0), 1));
-      frameId = undefined;
-    };
-
-    const handleScroll = () => {
-      if (!frameId) frameId = window.requestAnimationFrame(updateScrollProgress);
-    };
-
-    updateScrollProgress();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-      if (frameId) window.cancelAnimationFrame(frameId);
-    };
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const observer = 'IntersectionObserver' in window
-      ? new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              entry.target.classList.toggle('is-visible', entry.isIntersecting);
-            });
-          },
-          { threshold: 0.08, rootMargin: '40px 0px -48px 0px' }
-        )
-      : null;
-
-    const timeoutId = setTimeout(() => {
-      document.querySelectorAll('.reveal').forEach((element) => {
-        if (reducedMotion || !observer) {
-          element.classList.add('is-visible');
-          return;
-        }
-        observer.observe(element);
-      });
-    }, 50);
-
-    return () => {
-      clearTimeout(timeoutId);
-      observer?.disconnect();
-    };
-  }, [location.pathname]);
-
+  useLayoutEffect(() => {
+    const saved = positions.current
+    if (pathname === '/') return () => { saved.set(key + hash, window.scrollY) }
+  }, [pathname, key, hash])
 
   return (
-    <div
-      className="scroll-progress"
-      style={{ transform: `scaleX(${scrollProgress})` }}
-      aria-hidden="true"
-    />
-  );
-}
-
-function App() {
-  return (
-    <ToastProvider>
-      <HashRouter>
-        <ScrollToTopAndAnimate />
+    <MainLayout>
+      <Suspense fallback={<div className="wrap block" role="status">Cargando proyecto…</div>}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage category={category} onCategory={setCategory} />} />
           <Route path="/project/:id" element={<ProjectDetailPage />} />
+          <Route path="*" element={<ProjectDetailPage />} />
         </Routes>
-      </HashRouter>
-    </ToastProvider>
-  );
+      </Suspense>
+    </MainLayout>
+  )
 }
 
-export default App;
+export default function App() {
+  return <HashRouter><Portfolio /></HashRouter>
+}
