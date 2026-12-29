@@ -20,3 +20,21 @@
   .work-grid::-webkit-scrollbar { display: none }
   .work { scroll-snap-align: start }
 }
+/* Al filtrar, las fichas que siguen se reacomodan, las demás se funden y la línea viaja a su pestaña. */
+[data-transition=filter] {
+  view-transition-name: none;
+  header { view-transition-name: header }
+  .work { view-transition-name: var(--card); view-transition-class: card }
+  .filters [aria-pressed=true]::after { view-transition-name: filter-line }
+}
+::view-transition { pointer-events: none }
+::view-transition-group(*) { animation-duration: .3s; animation-timing-function: var(--ease-out) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s }
+::view-transition-old(.card):only-child { animation: card-out .14s var(--ease-out) both }
+::view-transition-new(.card):only-child { animation: card-in .3s var(--ease-out) .05s both }
+@keyframes card-out { to { opacity: 0 } }
+@keyframes card-in { from { opacity: 0; transform: scale(.97) } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: 0s }
+  ::view-transition-new(.card):only-child { animation-name: fade }
+}

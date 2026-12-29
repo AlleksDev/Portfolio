@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { transition } from '../../../utils/transition'
 import ProjectCard from '../../molecules/ProjectCard/ProjectCard'
 import projects from '../../../data/projects'
 import './ProjectsSection.css'
@@ -17,6 +19,15 @@ const select = category => category === 'featured'
 
 export default function ProjectsSection({ category, onCategory }) {
   const selection = select(category)
+  const grid = useRef(null)
+
+  function filter(event, value) {
+    if (value === category) return
+    transition('filter', event, () => {
+      onCategory(value)
+      grid.current.scrollLeft = 0
+    })
+  }
 
   return (
     <section id="projects" className="block" tabIndex={-1} aria-labelledby="work">
@@ -26,13 +37,13 @@ export default function ProjectsSection({ category, onCategory }) {
           <div className="filters" role="group" aria-label="Filtrar proyectos">
             {Object.entries(categories).map(([value, label]) =>
               <button type="button" key={value} aria-pressed={category === value}
-                onClick={() => onCategory(value)}>
+                onClick={event => filter(event, value)}>
                 {label} <span className="count">{select(value).length}</span>
               </button>)}
           </div>
         </div>
         <p className="sr-only" role="status">{selection.length} proyectos en {categories[category]}</p>
-        <div className="work-grid reveal" key={category}>
+        <div className="work-grid reveal" ref={grid}>
           {selection.map(project => <ProjectCard key={project.id} project={project} />)}
         </div>
       </div>

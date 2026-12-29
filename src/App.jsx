@@ -6,6 +6,12 @@ import MainLayout from './components/templates/MainLayout/MainLayout'
 
 const ProjectDetailPage = lazy(() => import('./components/pages/ProjectDetailPage/ProjectDetailPage'))
 
+// `enter` se fija al montar: moverse entre secciones de la misma página no debe reanimarla.
+function Page({ enter, children }) {
+  const [animate] = useState(enter)
+  return <div className={animate ? 'page page-enter' : 'page'}>{children}</div>
+}
+
 function Portfolio() {
   const { hash, pathname, key } = useLocation()
   const navigation = useNavigationType()
@@ -33,12 +39,14 @@ function Portfolio() {
   return (
     <MainLayout>
       <Suspense fallback={<div className="wrap block" role="status">Cargando proyecto…</div>}>
+        <Page key={pathname} enter={navigation === 'PUSH'}>
         <Routes>
           <Route path="/" element={<HomePage category={category} onCategory={setCategory} />} />
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/project/:id" element={<ProjectDetailPage />} />
           <Route path="*" element={<ProjectDetailPage />} />
         </Routes>
+        </Page>
       </Suspense>
     </MainLayout>
   )

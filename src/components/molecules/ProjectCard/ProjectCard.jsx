@@ -4,7 +4,7 @@ import Cover from './Cover'
 
 export default function ProjectCard({ project }) {
   return (
-    <Link className="work" to={'/project/' + project.id}>
+    <Link className="work" to={'/project/' + project.id} style={{ '--card': 'card-' + project.id }}>
       <Cover project={project} />
       <div className="work-info">
         <div>
