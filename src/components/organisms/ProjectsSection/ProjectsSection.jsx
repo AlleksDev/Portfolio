@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useReveal } from '../../../hooks/useReveal'
 import { transition } from '../../../utils/transition'
 import ProjectCard from '../../molecules/ProjectCard/ProjectCard'
 import projects from '../../../data/projects'
@@ -19,7 +19,7 @@ const select = category => category === 'featured'
 
 export default function ProjectsSection({ category, onCategory }) {
   const selection = select(category)
-  const grid = useRef(null)
+  const grid = useReveal('projects')
 
   function filter(event, value) {
     if (value === category) return
@@ -43,7 +43,7 @@ export default function ProjectsSection({ category, onCategory }) {
           </div>
         </div>
         <p className="sr-only" role="status">{selection.length} proyectos en {categories[category]}</p>
-        <div className="work-grid reveal" ref={grid}>
+        <div className="work-grid" ref={grid}>
           {selection.map(project => <ProjectCard key={project.id} project={project} />)}
         </div>
       </div>

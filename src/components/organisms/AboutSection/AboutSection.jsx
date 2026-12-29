@@ -1,12 +1,14 @@
 import profilePic from '../../../assets/img/me.webp'
+import { useReveal } from '../../../hooks/useReveal'
 import Icon from '../../atoms/Icon'
 import { profile } from '../../../data/profile'
 import './AboutSection.css'
 
 export default function AboutSection() {
+  const about = useReveal('about')
   return (
     <section id="about" className="block" tabIndex={-1} aria-labelledby="bio">
-      <div className="about wrap">
+      <div className="about wrap" ref={about}>
         <figure className="portrait">
           <img width="720" height="720" src={profilePic} alt="Retrato de Alejandro Mendoza" loading="lazy" />
           <figcaption><Icon name="pin" size={16} />{profile.location}</figcaption>

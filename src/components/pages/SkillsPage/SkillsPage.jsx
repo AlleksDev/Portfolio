@@ -3,11 +3,13 @@ import { levels, toneOf, techSkillsCategories, patternsAndArchitectures, softSki
 import { projectsUsing } from '../../../utils/projectsUsing'
 import art from '../../../assets/relieve/pliegue-horizontal.webp'
 import PatternArt from '../../atoms/PatternArt'
+import { useReveal } from '../../../hooks/useReveal'
 import Icon from '../../atoms/Icon'
 import TechIcon from '../../atoms/TechIcon/TechIcon'
 import './SkillsPage.css'
 
 export default function SkillsPage() {
+  const patterns = useReveal('skills-page-patterns')
   return (
     <div className="skills-page wrap">
       <title>Habilidades — Alejandro Mendoza · Alleks</title>
@@ -47,7 +49,7 @@ export default function SkillsPage() {
 
       <section id="patterns" tabIndex={-1} aria-labelledby="patterns-title">
         <h2 id="patterns-title">Patrones y arquitectura</h2>
-        <ul className="pattern-grid">
+        <ul className="pattern-grid" ref={patterns}>
           {patternsAndArchitectures.map(({ title, desc, art, match }) => (
             <li key={title}>
               <div className="pattern-panel"><PatternArt name={art} /></div>

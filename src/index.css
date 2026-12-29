@@ -132,13 +132,16 @@ p { color: var(--soft); text-wrap: pretty }
 .page-enter { animation: fade .28s var(--ease-out) }
 .swap { animation-name: fade } }
 @keyframes fade { from { opacity: 0 } }
-/* Entrada ligada al scroll, sin JavaScript. Donde no hay soporte el contenido se muestra quieto. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 160px }
-    @keyframes reveal { from { opacity: .15; transform: translateY(28px) } }
-  }
-}
+/* Entrada por bloques (useReveal). Los retrasos se acortan para que se lea como una ola. */
+@media screen { [data-reveal=wait] > * { opacity: 0 } }
+[data-reveal=in] > * { animation: rise .55s var(--ease-out) var(--delay, 200ms) backwards }
+[data-reveal=in] > :nth-child(1) { --delay: 0ms }
+[data-reveal=in] > :nth-child(2) { --delay: 65ms }
+[data-reveal=in] > :nth-child(3) { --delay: 115ms }
+[data-reveal=in] > :nth-child(4) { --delay: 155ms }
+[data-reveal=in] > :nth-child(5) { --delay: 180ms }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) } }
+@media (prefers-reduced-motion: reduce) { [data-reveal=in] > * { animation: fade .3s } }
 @media (prefers-reduced-motion: reduce) {
   /* Se conservan los cambios de color y opacidad; se quita todo desplazamiento. */
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; scroll-behavior: auto !important }

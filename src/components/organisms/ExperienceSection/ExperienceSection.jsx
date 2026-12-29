@@ -2,15 +2,17 @@ import { Link } from 'react-router-dom'
 import experiences from '../../../data/experiences'
 import projects from '../../../data/projects'
 import Cover from '../../molecules/ProjectCard/Cover'
+import { useReveal } from '../../../hooks/useReveal'
 import Icon from '../../atoms/Icon'
 import './ExperienceSection.css'
 
 export default function ExperienceSection() {
+  const history = useReveal('experience')
   return (
     <section id="experience" tabIndex={-1} aria-labelledby="career" className="block">
       <div className="wrap">
         <div className="section-head"><h2 id="career">Experiencia<span className="period">.</span></h2></div>
-        <div className="history reveal">
+        <div className="history" ref={history}>
           {experiences.map(({ title, date, role, award, desc, project }) => (
             <details key={project} name="experience">
               <summary>

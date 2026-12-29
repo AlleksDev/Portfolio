@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { profile } from '../../../data/profile'
 import Icon from '../../atoms/Icon'
@@ -5,10 +6,16 @@ import SocialLinks from '../../molecules/SocialLinks/SocialLinks'
 import Relief from './Relief'
 import './HeroSection.css'
 
+let introduced = false
+
 export default function HeroSection() {
+  // La presentación se ve una vez por visita.
+  const [intro] = useState(() => !introduced)
+  useEffect(() => { introduced = true }, [])
+
   return (
     <section id="hero" className="hero" tabIndex={-1} aria-labelledby="name">
-      <div className="hero-copy">
+      <div className={intro ? 'hero-copy intro-play' : 'hero-copy'}>
         <h1 id="name">Alejandro<br />Mendoza<span className="period">.</span></h1>
         <p className="intro"><strong>Desarrollador fullstack y diseñador UI/UX.</strong>{' '}
           Combino código, ilustración e inteligencia artificial.</p>
