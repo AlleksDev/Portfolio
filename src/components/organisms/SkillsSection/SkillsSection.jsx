@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { techSkillsCategories, patternsAndArchitectures } from '../../../data/skills'
+import { techSkillsCategories, patternsAndArchitectures, toneOf } from '../../../data/skills'
 import { projectsUsing } from '../../../utils/projectsUsing'
 import Icon from '../../atoms/Icon'
 import TechIcon from '../../atoms/TechIcon/TechIcon'
@@ -12,6 +12,7 @@ export default function SkillsSection() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="stack">Habilidades<span className="period">.</span></h2>
+          <p className="legend"><span className="tone-high">Avanzado</span><span className="tone-mid">Medio</span></p>
           <Link className="text-link" to="/skills">
             Ver niveles y detalle <Icon name="arrow" size={18} />
           </Link>
@@ -21,8 +22,8 @@ export default function SkillsSection() {
             <div key={title}>
               <h3><Icon name={icon} size={20} />{title}</h3>
               <ul className="tools">
-                {tools.filter(({ level }) => level !== 'Principiante').map(({ name, icon }) =>
-                  <li key={name}><TechIcon name={icon} />{name}</li>)}
+                {tools.filter(({ level }) => level !== 'Principiante').map(({ name, icon, level }) =>
+                  <li key={name} className={toneOf[level]}><TechIcon name={icon} />{name}</li>)}
               </ul>
             </div>
           ))}

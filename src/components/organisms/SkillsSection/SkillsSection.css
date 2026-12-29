@@ -4,7 +4,15 @@
 .stack h3 svg, .tech-row h3 svg { flex: none; color: var(--accent) }
 .tools { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; font-size: .95rem }
 .tools li { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap }
-.tools svg { flex: none; color: var(--muted) }
+.tools svg { flex: none }
+/* El nivel se lee por tono y peso; la leyenda y la página de detalle lo dicen también con texto. */
+.tone-high { color: var(--fg); font-weight: 600 }
+.tone-mid { color: var(--muted); font-weight: 450 }
+.tone-low { color: var(--muted); font-weight: 400 }
+.legend { display: flex; gap: 1.25rem; margin-left: auto; font-size: .9rem }
+.legend span { display: inline-flex; align-items: center; gap: .5rem }
+.legend span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor }
+.legend .tone-high::before { background: currentColor }
 .patterns-title { margin-top: 2.75rem }
 .patterns-brief { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem }
 /* El panel es oscuro en ambos temas para conservar el contraste de los trazos. */
@@ -19,6 +27,7 @@
 @media (max-width: 1000px) { .patterns-brief { grid-template-columns: repeat(3, 1fr) } }
 @media (max-width: 800px) { .stack { grid-template-columns: 1fr 1fr } }
 @media (max-width: 560px) {
+  .legend { margin-left: 0; order: 3; width: 100% }
   .stack { grid-template-columns: 1fr; gap: 1.5rem }
   .stack h3 { margin-bottom: .6rem }
   .tools { gap: .5rem 1.1rem }

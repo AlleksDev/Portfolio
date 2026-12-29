@@ -4,6 +4,9 @@ const [high, mid, low] = ['Avanzado', 'Medio', 'Principiante']
 
 export const levels = [high, mid, low]
 
+// Clase que da a cada nivel su tono y su peso.
+export const toneOf = { [high]: 'tone-high', [mid]: 'tone-mid', [low]: 'tone-low' }
+
 export const techSkillsCategories = [
   {
     title: 'Frontend y móvil',

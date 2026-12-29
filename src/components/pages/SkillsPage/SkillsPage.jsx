@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { levels, techSkillsCategories, patternsAndArchitectures, softSkills } from '../../../data/skills'
+import { levels, toneOf, techSkillsCategories, patternsAndArchitectures, softSkills } from '../../../data/skills'
 import { projectsUsing } from '../../../utils/projectsUsing'
 import art from '../../../assets/relieve/pliegue-horizontal.webp'
 import PatternArt from '../../atoms/PatternArt'
@@ -32,7 +32,7 @@ export default function SkillsPage() {
                 {levels.map(level => {
                   const list = tools.filter(tool => tool.level === level)
                   return list.length > 0 && (
-                    <div key={level}>
+                    <div key={level} className={toneOf[level]}>
                       <dt>{level}</dt>
                       <dd><ul className="tools">{list.map(({ name, icon }) =>
                         <li key={name}><TechIcon name={icon} />{name}</li>)}</ul></dd>
