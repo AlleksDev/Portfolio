@@ -39,6 +39,7 @@ const experiences = [
     date: 'Oct 2024 — Ene 2025',
     role: 'Dirección creativa y frontend',
     desc: 'Diseñé y dibujé los gráficos de la plataforma de torneos. Ganamos el primer lugar en Vara Side Hackathon y el segundo en la categoría avanzada internacional de Vara MegaHackathon.',
+    award: '1.er lugar en Vara Side y 2.º internacional',
     project: 'vixel-1',
   },
   {
@@ -46,6 +47,7 @@ const experiences = [
     date: 'Nov 2023',
     role: 'Diseño UI/UX y frontend',
     desc: 'Participé en el diseño y desarrollo de Coiners Drift, un juego para hacer pausas breves. Obtuvimos el tercer lugar en el hackathon de Vara Network.',
+    award: '3.er lugar en hackathon',
     project: 'coiners-drift',
   },
 ]

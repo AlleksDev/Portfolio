@@ -11,13 +11,16 @@ export default function ExperienceSection() {
       <div className="wrap">
         <div className="section-head"><h2 id="career">Experiencia<span className="period">.</span></h2></div>
         <div className="history reveal">
-          {experiences.map(({ title, date, role, desc, project }) => (
+          {experiences.map(({ title, date, role, award, desc, project }) => (
             <details key={project} name="experience">
               <summary>
                 <Cover small project={projects.find(({ id }) => id === project)} />
-                <strong>{title}</strong>
-                <span>{role}</span>
-                <span className="date">{date}</span>
+                <span className="entry">
+                  <strong>{title}</strong>
+                  <span>{role}</span>
+                </span>
+                {award && <span className="award"><Icon name="trophy" size={18} />{award}</span>}
+                <span className={date.includes('Actualidad') ? 'date current' : 'date'}>{date}</span>
                 <Icon name="plus" size={20} />
               </summary>
               <div>
