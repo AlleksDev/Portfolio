@@ -19,12 +19,17 @@ export default function ProjectGallery({ project }) {
   const modal = useRef(null)
   const pointer = useRef(null)
   const count = images.length
-  const move = delta => setIndex(current => (current + delta + count) % count)
+  const [from, setFrom] = useState()
+  // Con el teclado el cambio es inmediato; al tocar o deslizar, la captura entra desde su lado.
+  const move = (delta, animate = true) => {
+    setFrom(animate ? (delta > 0 ? 'next' : 'previous') : undefined)
+    setIndex(current => (current + delta + count) % count)
+  }
   const alt = title + ', captura ' + (index + 1) + ' de ' + count
 
   function navigate(event) {
-    if (event.key === 'ArrowRight') move(1)
-    if (event.key === 'ArrowLeft') move(-1)
+    if (event.key === 'ArrowRight') move(1, false)
+    if (event.key === 'ArrowLeft') move(-1, false)
   }
 
   function expand() {
@@ -46,7 +51,7 @@ export default function ProjectGallery({ project }) {
     pointer.current = null
   }
 
-  const slide = <div className="slide"
+  const slide = <div className="slide" data-from={from}
     onPointerDown={e => { pointer.current = { x: e.clientX, y: e.clientY } }}
     onPointerCancel={() => { pointer.current = null }}
     onPointerUp={swipe}>

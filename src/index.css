@@ -124,6 +124,10 @@ p { color: var(--soft); text-wrap: pretty }
   :root { --nav: 60px }
   .action { font-size: .92rem; padding-inline: 1.2rem }
 }
+.swap { animation: swap .2s var(--ease-out) }
+@keyframes swap { from { opacity: 0; transform: scale(.7) rotate(-25deg) } }
+@media (prefers-reduced-motion: reduce) { .swap { animation-name: fade } }
+@keyframes fade { from { opacity: 0 } }
 /* Entrada ligada al scroll, sin JavaScript. Donde no hay soporte el contenido se muestra quieto. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

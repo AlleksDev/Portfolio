@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Icon from '../../atoms/Icon'
 import white from '../../../assets/relieve/alleks-ink.svg'
 import black from '../../../assets/relieve/alleks-paper.svg'
+import { transition } from '../../../utils/transition'
 import { applyTheme } from '../../../utils/theme'
 import './Navbar.css'
 
@@ -59,10 +60,12 @@ export default function Navbar() {
     }
   }, [open])
 
-  function toggleTheme() {
+  function toggleTheme(event) {
     const next = dark ? 'light' : 'dark'
-    applyTheme(next)
-    setTheme(next)
+    transition('theme', event, () => {
+      applyTheme(next)
+      setTheme(next)
+    })
     try {
       localStorage.setItem('portfolio-theme', next)
     } catch {
@@ -78,7 +81,7 @@ export default function Navbar() {
       </Link>
       <button className="menu-toggle" ref={menuButton} aria-controls="nav-links" aria-expanded={open}
         aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen(!open)}>
-        <Icon name={open ? 'close' : 'menu'} size={25} />
+        <Icon name={open ? 'close' : 'menu'} size={25} swap />
       </button>
       <div id="nav-links" className={open ? 'nav-links open' : 'nav-links'}>
         {Object.entries(sections).map(([id, label]) =>
@@ -87,7 +90,7 @@ export default function Navbar() {
       </div>
       <div className="nav-end">
         <button className="theme-toggle" aria-label={changeTheme} title={changeTheme} onClick={toggleTheme}>
-          <Icon name={dark ? 'sun' : 'moon'} />
+          <Icon name={dark ? 'sun' : 'moon'} swap />
         </button>
         <Link className="action nav-contact" to="/#contact" aria-current={current === 'contact' ? 'location' : undefined} onClick={() => setOpen(false)}>
           Hablemos <Icon name="external" size={17} />

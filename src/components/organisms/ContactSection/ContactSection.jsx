@@ -35,9 +35,9 @@ export default function ContactSection() {
             Escribir correo <Icon name="external" size={18} />
           </a>
           <button className="action" onClick={copyEmail}>
-            <Icon name={feedback === 'Correo copiado' ? 'check' : 'copy'} size={18} /> Copiar correo
+            <Icon name={feedback === 'Correo copiado' ? 'check' : 'copy'} size={18} swap /> Copiar correo
           </button>
-          <span role="status">{feedback}</span>
+          <span role="status">{feedback && <span className="feedback">{feedback}</span>}</span>
         </div>
         <SocialLinks />
       </div>

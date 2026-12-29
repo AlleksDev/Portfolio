@@ -25,9 +25,10 @@ const drawings = {
   linkedin: <path fill="currentColor" stroke="none" fillRule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM4.3 9.2h3.3v10.4H4.3ZM6 4a1.9 1.9 0 1 1 0 3.8A1.9 1.9 0 0 1 6 4Zm4 5.2h3.1v1.4a3.5 3.5 0 0 1 3.2-1.7c3.4 0 3.9 2.1 3.9 4.9v5.8H17v-5.2c0-1.3-.03-2.9-1.8-2.9s-2 1.4-2 2.8v5.3H10Z" />,
 }
 
-export default function Icon({ name, size = 20, className }) {
+// Con `swap` el icono nuevo aparece con un gesto breve cuando cambia el estado del botón.
+export default function Icon({ name, size = 20, className, swap }) {
   return (
-    <svg aria-hidden="true" data-icon={name} className={className} width={size} height={size} viewBox="0 0 24 24"
+    <svg key={swap && name} aria-hidden="true" data-icon={name} className={swap ? 'swap' : className} width={size} height={size} viewBox="0 0 24 24"
       fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       {drawings[name]}
     </svg>

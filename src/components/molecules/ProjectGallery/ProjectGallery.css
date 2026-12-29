@@ -14,3 +14,10 @@ html:has(.lightbox[open]) { overflow: hidden }
 .lightbox .slide { padding: 0; height: 100%; min-height: 0; background: var(--bg) }
 .lightbox .slide img { object-fit: contain; width: 100%; height: 100%; border: none; border-radius: 0 }
 .lightbox .gallery-actions { padding: 1rem 1rem 0 }
+.slide[data-from] img { animation: slide-in .28s var(--ease-out) }
+.slide[data-from=previous] img { --from: -28px }
+@keyframes slide-in { from { opacity: 0; transform: translateX(var(--from, 28px)) } }
+.lightbox { opacity: 0; transform: scale(.97); transition: opacity .16s, transform .16s var(--ease-out), display .16s allow-discrete, overlay .16s allow-discrete }
+.lightbox[open] { opacity: 1; transform: none; transition-duration: .24s }
+@starting-style { .lightbox[open] { opacity: 0; transform: scale(.97) } }
+@media (prefers-reduced-motion: reduce) { .slide[data-from] img { animation-name: fade } .lightbox { transform: none } }

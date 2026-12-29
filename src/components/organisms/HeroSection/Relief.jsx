@@ -57,7 +57,7 @@ export default function Relief() {
         : <>
             <canvas ref={canvas} aria-hidden="true" />
             <button className="round relief-control" onClick={() => setPaused(!paused)} title={label} aria-label={label}>
-              <Icon name={paused ? 'play' : 'pause'} size={16} />
+              <Icon name={paused ? 'play' : 'pause'} size={16} swap />
             </button>
           </>}
     </div>
