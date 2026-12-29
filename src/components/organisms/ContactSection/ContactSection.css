@@ -9,7 +9,7 @@
 .mail { display: inline-flex; align-items: center; min-height: 48px; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 550; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: var(--brand-red); text-decoration-thickness: 2px; text-underline-offset: .3em }
 .mail-row { position: relative; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; width: fit-content }
 .mail-row [role=status] { position: absolute; top: calc(100% + .35rem); font-size: .9rem; color: var(--accent-text) }
-.contacts { display: flex; align-items: center; margin-top: 2.25rem; flex-wrap: wrap; gap: .25rem 1.8rem }
+.contact .social-links { margin-top: 2rem }
 main:has(.contact) + footer { position: relative; background: none; border-color: transparent }
 @media (max-width: 800px) {
   .contact .wrap { padding-bottom: 14.5rem }

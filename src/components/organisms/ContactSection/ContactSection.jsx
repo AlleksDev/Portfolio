@@ -39,10 +39,7 @@ export default function ContactSection() {
           </button>
           <span role="status">{feedback}</span>
         </div>
-        <div className="contacts">
-          <a className="text-link" href={'tel:' + profile.phone}>+52 961 387 3172</a>
-          <SocialLinks />
-        </div>
+        <SocialLinks />
       </div>
     </section>
   )

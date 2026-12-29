@@ -9,7 +9,6 @@ export default function HeroSection() {
   return (
     <section id="hero" className="hero" tabIndex={-1} aria-labelledby="name">
       <div className="hero-copy">
-        <p className="availability">Disponible para trabajar</p>
         <h1 id="name">Alejandro<br />Mendoza<span className="period">.</span></h1>
         <p className="intro"><strong>Desarrollador fullstack y diseñador UI/UX.</strong>{' '}
           Combino código, ilustración e inteligencia artificial.</p>

@@ -13,7 +13,7 @@ Abre la URL de Vite con la ruta `/Portfolio/`. Para probar la versión de produc
 
 ## Contenido
 
-- `src/data/profile.js` contiene correo, teléfono, enlaces y la ruta del CV. El documento que se descarga es `public/cv.pdf`.
+- `src/data/profile.js` contiene correo, enlaces y la ruta del CV. El documento que se descarga es `public/cv.pdf`.
 - `src/data/projects.js` reúne las fichas. Usa un identificador estable para conservar los enlaces `/Portfolio/#/project/<id>`. La primera imagen de cada serie es local. Algunas capturas adicionales usan Cloudinary y se cargan al navegar por la galería.
 - La selección inicial está en `ProjectsSection.jsx`. Las composiciones de teléfonos se definen en `ProjectCard.jsx`. Para proyectos sin capturas se muestra una portada tipográfica.
 - `src/data/experiences.js` enlaza cada experiencia con un identificador de proyecto. `src/data/skills.js` contiene las herramientas, los niveles y los patrones. Inicio muestra solo los niveles avanzado y medio; `/Portfolio/#/skills` muestra todo. Los proyectos de cada patrón se obtienen de `projects.js`. Los iconos son símbolos de `public/tech.svg` (Simple Icons, CC0).
