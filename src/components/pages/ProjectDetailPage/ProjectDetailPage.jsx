@@ -29,11 +29,11 @@ export default function ProjectDetailPage() {
       {back}
       <div className="case-head">
         <div>
-          <p className="mono label">{types[project.type]} / {project.tags.join(' · ')}</p>
           <h1>{project.title}<span className="period">.</span></h1>
+          <p className="case-meta"><strong>{types[project.type]}</strong>{project.tags.join(' · ')}</p>
         </div>
         <div>
-          <p>{project.description}</p>
+          <p className="case-lead">{project.description}</p>
           <div className="case-actions">
             {project.github && <a href={project.github} className="text-link" target="_blank" rel="noreferrer">
               <Icon name="github" /> GitHub <Icon name="external" size={16} />
@@ -60,14 +60,13 @@ export default function ProjectDetailPage() {
           <h2>Características</h2>
           <ul>{project.mainFeatures.map(item => <li key={item}>{item}</li>)}</ul>
           <h2>Herramientas</h2>
-          <p>{project.technologies.join(' · ')}</p>
+          <ul className="terms">{project.technologies.map(item => <li key={item}>{item}</li>)}</ul>
           <h2>Diseño y arquitectura</h2>
-          <p>{project.designPatterns.join(' · ')}</p>
+          <ul className="terms">{project.designPatterns.map(item => <li key={item}>{item}</li>)}</ul>
         </div>
       </div>
       <Link to={'/project/' + next.id} className="next-case block">
-        <span className="mono label">Siguiente proyecto</span>
-        <h2>{next.title} <Icon name="arrow" /></h2>
+        <h2><span><span className="next-label">Siguiente:</span> {next.title}</span> <Icon name="arrow" /></h2>
       </Link>
     </article>
   )

@@ -3,7 +3,9 @@
 .case-head, .case-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem) }
 .case-head { align-items: center; margin-block: clamp(1.1rem, 2.6vw, 2.25rem) }
 .case-head h1 { font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; margin-left: -.04em; overflow-wrap: anywhere }
-.case-head p:not(.mono) { font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--fg); line-height: 1.54 }
+.case-meta { margin-top: .9rem; color: var(--muted); font-size: .97rem }
+.case-meta strong { margin-right: .75rem; color: var(--accent-text); font-weight: 600 }
+.case-lead { font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--fg); line-height: 1.54 }
 .case-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.6rem }
 .case-actions:not(:empty) { margin-top: 1.5rem }
 .case-actions .action { height: 46px; padding-inline: 1.25rem }
@@ -11,10 +13,14 @@
 .case-visual { position: sticky; top: calc(var(--nav) + 2rem) }
 .case-notes h2 { font-size: 1.3rem; margin-bottom: .5rem; letter-spacing: -.035em; font-weight: 680 }
 .case-notes h2:not(:first-child) { margin-top: 1.7rem }
-.case-notes ul { color: var(--soft); padding-left: 1.3em; list-style: disc }
-.case-notes li { padding-left: .3rem; margin-bottom: .4rem }
+.case-notes ul:not(.terms) { color: var(--soft); padding-left: 1.3em; list-style: disc }
+.case-notes ul:not(.terms) li { padding-left: .3rem; margin-bottom: .4rem }
+/* Los términos se recorren con la vista: cada uno es una pieza, no una palabra dentro de un párrafo. */
+.terms { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .25rem }
+.terms li { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 7px; color: var(--soft); font-size: .92rem; line-height: 1.4 }
 .case-notes li::marker { color: var(--brand-red) }
-.next-case { display: block }
+.next-case { display: block; padding-block: var(--space-near) }
+.next-label { color: var(--muted); font-weight: 500 }
 .next-case h2 { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
 .next-case svg { width: 1em; height: 1em; color: var(--accent); flex: none }
 @media (hover: hover) and (pointer: fine) { .next-case:hover h2 { color: var(--accent-text) } }

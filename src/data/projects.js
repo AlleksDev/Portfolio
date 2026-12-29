@@ -198,8 +198,8 @@ export const webProjects = [
     github: "https://github.com/AnabelenScript/Geova_Frontend",
     demo: "https://geova-frontend-tan.vercel.app/",
     tags: ['IoT', '3D Design', 'Hardware'],
-    technologies: ['Figma', 'TypeScript', 'Angular', 'Python', 'Go', 'RabbitMQ', 'Docker', 'RaspberryPi', 'ESP32', 'solidworks', 'Blender'],
-    designPatterns: ['IOT', 'WebSocket',  'MVVM', 'Arquitectura hexagonal'],
+    technologies: ['Figma', 'TypeScript', 'Angular', 'Python', 'Go', 'RabbitMQ', 'Docker', 'Raspberry Pi', 'ESP32', 'SolidWorks', 'Blender'],
+    designPatterns: ['IoT', 'WebSocket',  'MVVM', 'Arquitectura hexagonal'],
     mainFeatures: [
       'Dispositivo IoT portátil y preciso',
       'Dashboard web en tiempo real',
@@ -313,7 +313,7 @@ export const mobileProjects = [
     github: "https://github.com/AnabelenScript/SebWave",
     mainTag: 'Talent Land 2026',
     tags: ['Android', 'IoT', 'UX/UI'],
-    technologies: ['Figma', 'Kotlin', 'Android', 'Jetpack Compose', 'Go', 'PostgreSQL', 'Firebase', 'AWS', 'C', 'Arduino UNOQ'],
+    technologies: ['Figma', 'Kotlin', 'Android', 'Jetpack Compose', 'Go', 'PostgreSQL', 'Firebase', 'AWS', 'C', 'Arduino UNO Q'],
     designPatterns: ['IoT', 'WebSocket', 'MVVM', 'Repository', 'ViewModel', 'Automated Dependency Injection', 'SOLID', 'Clean Architecture'],
     mainFeatures: [
       'Integración con hardware para monitoreo de condiciones de tráfico',
