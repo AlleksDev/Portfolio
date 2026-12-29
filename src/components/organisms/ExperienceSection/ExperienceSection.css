@@ -18,7 +18,7 @@ summary::-webkit-details-marker { display: none }
 .history details[open] summary > svg { color: var(--accent); transform: rotate(45deg) }
 .history details > div { margin: 0 0 1.4rem calc(88px + 1.5rem); max-width: 62ch }
 .history .text-link { margin-top: .55rem }
-@media (hover: hover) and (pointer: fine) { .history summary:hover > svg { color: var(--accent-text) } }
+@media (hover: hover) and (pointer: fine) { .history summary:hover > svg { color: var(--accent-text) } .history summary:hover .cover { scale: 1.05 } }
 @media (max-width: 860px) {
   .history summary { grid-template-columns: 76px minmax(0, 1fr) 20px; gap: .2rem 1rem }
   .history summary .cover { grid-row: 1 / 4; align-self: start; margin-top: .2rem }

@@ -9,12 +9,14 @@ header {
 .nav-links { gap: clamp(22px, 2.6vw, 38px); font-weight: 500; font-size: .92rem }
 .nav-links a { position: relative; min-height: 44px; color: var(--muted); transition: color .2s }
 .nav-links [aria-current] { color: var(--fg) }
-.nav-links [aria-current]::before {
+.nav-links a::before {
   content: ''; position: absolute; left: -14px; width: 6px; height: 6px;
   border-radius: 50%; background: var(--brand-red);
+  opacity: 0; transform: scale(.5); transition: opacity .2s, transform .25s var(--ease-out);
 }
+.nav-links [aria-current]::before { opacity: 1; transform: none }
 .nav-end { justify-self: end; gap: 10px }
-.theme-toggle, .menu-toggle { width: 44px; height: 44px; justify-content: center; align-items: center }
+.theme-toggle, .menu-toggle { transition: color .18s, transform .16s var(--ease-out); width: 44px; height: 44px; justify-content: center; align-items: center }
 @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--fg) } .theme-toggle:hover { color: var(--accent-text) } }
 .nav-contact { height: 40px; padding-inline: 1.1rem; gap: .6rem; font-size: .92rem }
 .menu-toggle, .nav-links a:last-child { display: none }
@@ -25,7 +27,7 @@ header {
   .nav-links { display: none; position: absolute; inset: 100% 0 auto; background: var(--bg); padding: 8px var(--gutter) 20px; border-bottom: 1px solid var(--line); box-shadow: 0 25px 50px #0002 }
   .nav-links.open { display: grid; gap: 0; max-height: calc(100dvh - var(--nav)); overflow-y: auto }
   .nav-links a { padding: .55rem 0 .55rem 1.1rem; font: 620 1.2rem var(--brand-display); letter-spacing: -.03em }
-  .nav-links [aria-current]::before { left: 0 }
+  .nav-links a::before { left: 0 }
 }
 @media (max-width: 560px) {
   .nav { gap: .25rem }

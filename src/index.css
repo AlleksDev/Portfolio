@@ -51,6 +51,7 @@
   --space: clamp(56px, 6.5vw, 96px);
   --space-near: clamp(40px, 4vw, 56px);
   --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
   font-family: var(--brand-body);
   font-weight: var(--brand-body-weight);
   letter-spacing: -.008em;
@@ -103,9 +104,17 @@ p { color: var(--soft); text-wrap: pretty }
   .action.primary:hover { background: var(--accent-text); color: var(--bg); border-color: var(--accent-text) }
   .action.primary:hover svg { color: inherit }
   .text-link:hover { color: var(--accent-text) }
+  /* El icono se adelanta hacia donde lleva la acción. */
+  :is(.action, .round, .text-link):hover {
+    [data-icon=arrow] { translate: 3px 0 }
+    [data-icon=arrow].back { translate: -3px 0 }
+    [data-icon=arrow].up { translate: 0 -3px }
+    [data-icon=arrow].down, [data-icon=download] { translate: 0 3px }
+    [data-icon=external] { translate: 2px -2px }
+  }
 }
-.action:active, .round:active { transform: scale(.97) }
-.text-link:active { opacity: .65 }
+:is(.action, .round, .text-link) svg { transition: translate .2s var(--ease-out), color .18s }
+:is(.action, .round, .text-link, .theme-toggle, .menu-toggle, .filters button):active { transform: scale(.96); transition-duration: .1s }
 .down { transform: rotate(90deg) }
 .up { transform: rotate(-90deg) }
 .back { transform: rotate(180deg) }
@@ -123,5 +132,7 @@ p { color: var(--soft); text-wrap: pretty }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important }
+  /* Se conservan los cambios de color y opacidad; se quita todo desplazamiento. */
+  *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; scroll-behavior: auto !important }
+  :is(.action, .round, .text-link, .work) svg { translate: none !important }
 }

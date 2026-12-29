@@ -20,12 +20,13 @@
 .phone:last-child { margin-left: 4cqw; transform: translateY(-14%) rotate(9deg) }
 .work-info { display: flex; gap: 1rem; justify-content: space-between; padding-top: .9rem; align-items: baseline }
 .work-info p { margin-top: .25rem; font-size: .94rem; line-height: 1.45 }
-.work-info svg { flex: none; color: var(--muted); transition: transform .25s, color .25s }
+.work-info svg { flex: none; color: var(--muted); transition: translate .25s var(--ease-out), color .18s }
 @media (hover: hover) and (pointer: fine) {
   .work:is(:hover,:focus-visible) img { scale: 1.045 }
-  .work:is(:hover,:focus-visible) svg { color: var(--accent-text); transform: translate(3px,-3px) }
+  .work:is(:hover,:focus-visible) svg { color: var(--accent-text); translate: 3px -3px }
 }
-.work:active .cover { opacity: .85 }
+.cover { transition: scale .2s var(--ease-out) }
+.work:active .cover { scale: .985; transition-duration: .1s }
 .type-cover { display: block; width: 80%; font: 800 14cqw/.92 var(--brand-display); letter-spacing: -.075em; transform: rotate(-9deg); color: #fff }
 .entre-senas-palabras .type-cover { color: var(--brand-deep); font: italic 600 13cqw/1 Georgia, serif; transform: none }
 .coiners-drift .type-cover { text-transform: uppercase; font-style: italic; text-shadow: .4cqw .5cqw #ff2e3e, .9cqw 1cqw #770d24 }

@@ -1,5 +1,5 @@
 .filters { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.9rem) }
-.filters button { position: relative; color: var(--muted); min-height: 44px; font-size: .92rem; font-weight: 520; transition: color .18s }
+.filters button { position: relative; color: var(--muted); min-height: 44px; font-size: .92rem; font-weight: 520; transition: color .18s, transform .16s var(--ease-out) }
 .filters button[aria-pressed=true] { color: var(--fg); font-weight: 600 }
 .count { margin-left: .15rem; color: var(--muted); font-size: .875rem; font-weight: 450; font-variant-numeric: tabular-nums }
 [aria-pressed=true] .count { color: var(--accent-text) }

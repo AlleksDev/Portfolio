@@ -19,11 +19,16 @@
 .pattern-panel { background: linear-gradient(#181818, #141414); border: 1px solid #333; border-radius: var(--brand-radius); color: #fff }
 .pattern-art { display: block; width: 100% }
 .pattern-art * { vector-effect: non-scaling-stroke }
-.patterns-brief a { display: flex; flex-direction: column; height: 100%; padding: .5rem 1rem 1.1rem; transition: border-color .18s, background .18s }
+.patterns-brief a { display: flex; flex-direction: column; height: 100%; padding: .5rem 1rem 1.1rem; transition: border-color .18s, transform .16s var(--ease-out) }
+.patterns-brief a:active { transform: scale(.98) }
+.pattern-art g { transition: stroke-opacity .2s, scale .3s var(--ease-out); transform-box: fill-box; transform-origin: center }
 .patterns-brief .pattern-art { height: 100px; margin-bottom: .35rem }
 .patterns-brief strong { font-size: .95rem; font-weight: 600; line-height: 1.3; margin-bottom: .35rem }
 .patterns-brief span { color: #cbc9d0; font-size: .9rem; line-height: 1.4; margin-top: auto }
-@media (hover: hover) and (pointer: fine) { .patterns-brief a:hover { border-color: #8b8992 } }
+@media (hover: hover) and (pointer: fine) { .patterns-brief a:hover { border-color: #8b8992 }
+  .patterns-brief a:hover [id$=detalle] { stroke-opacity: 1 }
+  .patterns-brief a:hover [id$=acento] { scale: 1.1 }
+}
 @media (max-width: 1000px) { .patterns-brief { grid-template-columns: repeat(3, 1fr) } }
 @media (max-width: 800px) { .stack { grid-template-columns: 1fr 1fr } }
 @media (max-width: 560px) {

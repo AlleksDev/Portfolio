@@ -27,7 +27,7 @@ const drawings = {
 
 export default function Icon({ name, size = 20, className }) {
   return (
-    <svg aria-hidden="true" className={className} width={size} height={size} viewBox="0 0 24 24"
+    <svg aria-hidden="true" data-icon={name} className={className} width={size} height={size} viewBox="0 0 24 24"
       fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       {drawings[name]}
     </svg>
