@@ -19,11 +19,14 @@
   src: url('/fonts/jetbrains-mono.woff2') format('woff2');
 }
 
+/* Jerarquía por tono: --fg para nombres y títulos, --soft para lectura, --muted para datos
+   de apoyo y --accent-text para lo que debe destacar. Todos superan 7:1 sobre su fondo. */
 :root, .ink {
   color-scheme: dark;
   --bg: var(--brand-ink);
   --fg: var(--brand-paper);
-  --muted: #cbc9d0;
+  --soft: #d6d4db;
+  --muted: #a5a2ac;
   --line: #3a393f;
   --edge: #8b8992;
   --accent: var(--brand-red);
@@ -34,7 +37,8 @@
   color-scheme: light;
   --bg: var(--brand-paper);
   --fg: var(--brand-ink);
-  --muted: #48454b;
+  --soft: #3f3c43;
+  --muted: #59555e;
   --line: #d6d3d8;
   --edge: #7b7880;
   --accent-text: var(--brand-deep);
@@ -69,9 +73,9 @@ button { border: 0; padding: 0; background: none; font: inherit; letter-spacing:
 ::selection { background: var(--brand-tint); color: var(--brand-ink) }
 h1, h2, h3, h4 { font-family: var(--brand-display); line-height: 1.04; text-wrap: balance }
 h1 { font-weight: var(--brand-display-weight); letter-spacing: var(--brand-display-tracking) }
-h2 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); font-weight: 770; letter-spacing: -.055em }
+h2 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); font-weight: 770; letter-spacing: -.045em }
 h3 { font-size: clamp(1.2rem, 1.5vw, 1.4rem); font-weight: 690; letter-spacing: -.035em }
-p { color: var(--muted); text-wrap: pretty }
+p { color: var(--soft); text-wrap: pretty }
 .wrap { margin-inline: var(--gutter) }
 .block { padding-block: var(--space); border-top: 1px solid var(--line) }
 .mono {

@@ -20,7 +20,7 @@
 .phone:last-child { margin-left: 4cqw; transform: translateY(-14%) rotate(9deg) }
 .work-info { display: flex; gap: 1rem; justify-content: space-between; padding-top: .9rem; align-items: baseline }
 .work-info p { margin-top: .25rem; font-size: .94rem; line-height: 1.45 }
-.work-info svg { flex: none; transition: transform .25s, color .25s }
+.work-info svg { flex: none; color: var(--muted); transition: transform .25s, color .25s }
 @media (hover: hover) and (pointer: fine) {
   .work:is(:hover,:focus-visible) img { scale: 1.045 }
   .work:is(:hover,:focus-visible) svg { color: var(--accent-text); transform: translate(3px,-3px) }

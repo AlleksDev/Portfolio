@@ -11,7 +11,7 @@
 .case-visual { position: sticky; top: calc(var(--nav) + 2rem) }
 .case-notes h2 { font-size: 1.3rem; margin-bottom: .5rem; letter-spacing: -.035em; font-weight: 680 }
 .case-notes h2:not(:first-child) { margin-top: 1.7rem }
-.case-notes ul { color: var(--muted); padding-left: 1.3em; list-style: disc }
+.case-notes ul { color: var(--soft); padding-left: 1.3em; list-style: disc }
 .case-notes li { padding-left: .3rem; margin-bottom: .4rem }
 .case-notes li::marker { color: var(--brand-red) }
 .next-case { display: block }
