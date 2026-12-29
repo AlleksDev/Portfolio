@@ -1,15 +1,35 @@
-.skills { display: grid; grid-template-columns: 38% 1fr; gap: 9%; padding-bottom: var(--space) }
-.skills h3 { padding-top: .8rem }
-.skills details { border-top: 1px solid var(--line) }
-.skills details:last-child { border-bottom: 1px solid var(--line) }
-.skills summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-weight: 550; cursor: pointer }
-.skills summary svg { transition: transform .2s }
-.skills details[open] svg { transform: rotate(45deg); color: var(--accent) }
-.skills summary:hover { color: var(--accent) }
-.skills li { margin-bottom: 1.25rem }
-.skills li strong { display: block; width: fit-content; font-size: .94rem }
-.skills dl { margin-block: .45rem; font-size: .96rem }
-.skills dl div { display: grid; grid-template-columns: 7.75rem 1fr; gap: .5rem; margin-bottom: .3rem }
-.skills dt { color: var(--muted) }
-.skills dd { margin: 0 }
-@media (max-width: 800px) { .skills { grid-template-columns: 1fr; gap: 1.7rem } }
+.stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem) }
+.stack h3, .patterns-title { font-size: 1.05rem; letter-spacing: -.025em; margin-bottom: .85rem }
+.stack h3, .tech-row h3 { display: flex; align-items: center; gap: .6rem }
+.stack h3 svg, .tech-row h3 svg { flex: none; color: var(--accent) }
+.tools { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; font-size: .95rem }
+.tools li { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap }
+.tools svg { flex: none; color: var(--muted) }
+.patterns-title { margin-top: 3rem }
+.patterns-brief { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem }
+.patterns-brief a { display: block; height: 100%; padding: 1.1rem 1rem 1rem; background: var(--panel); border-radius: var(--brand-radius); transition: background .18s }
+.patterns-brief .pattern-art { width: 100%; height: 76px; margin-bottom: .9rem }
+.patterns-brief strong { display: block; font-size: .95rem; font-weight: 600; line-height: 1.3 }
+.patterns-brief span { color: var(--muted); font-size: .9rem }
+.pattern-art { color: var(--muted) }
+.pattern-art .hot { stroke: var(--accent) }
+.pattern-art .dot { fill: var(--accent); stroke: none }
+@media (hover: hover) and (pointer: fine) {
+  .patterns-brief a:hover { background: color-mix(in srgb, var(--fg) 14%, var(--bg)) }
+}
+@media (max-width: 1000px) { .patterns-brief { grid-template-columns: repeat(3, 1fr) } }
+@media (max-width: 800px) { .stack { grid-template-columns: 1fr 1fr } }
+@media (max-width: 560px) {
+  .stack { grid-template-columns: 1fr; gap: 1.5rem }
+  .stack h3 { margin-bottom: .6rem }
+  .tools { gap: .5rem 1.1rem }
+  .patterns-title { margin-top: 2.25rem }
+  .patterns-brief {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; gap: .75rem;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .patterns-brief::-webkit-scrollbar { display: none }
+  .patterns-brief li { scroll-snap-align: start }
+  .patterns-brief .pattern-art { height: 64px }
+}

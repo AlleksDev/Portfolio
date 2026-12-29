@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { profile } from '../../../data/profile'
 import Icon from '../../atoms/Icon'
 import SocialLinks from '../../molecules/SocialLinks/SocialLinks'
+import ContactFold from './ContactFold'
 import './ContactSection.css'
 
 export default function ContactSection() {
@@ -24,13 +25,17 @@ export default function ContactSection() {
 
   return (
     <section className="contact block ink" id="contact" tabIndex={-1}>
+      <ContactFold />
       <div className="wrap">
-        <p className="mono label">04 / Contacto</p>
         <h2>Hablemos<span className="period">.</span></h2>
+        <p className="contact-lead">¿Tienes un proyecto o una vacante? Escríbeme a</p>
+        <a className="mail" href={'mailto:' + profile.email}>{profile.email}</a>
         <div className="mail-row">
-          <a href={'mailto:' + profile.email}>{profile.email}<Icon name="external" size={36} /></a>
-          <button className="round" aria-label="Copiar correo" title="Copiar correo" onClick={copyEmail}>
-            <Icon name={feedback === 'Correo copiado' ? 'check' : 'copy'} />
+          <a className="action primary" href={'mailto:' + profile.email}>
+            Escribir correo <Icon name="external" size={18} />
+          </a>
+          <button className="action" onClick={copyEmail}>
+            <Icon name={feedback === 'Correo copiado' ? 'check' : 'copy'} size={18} /> Copiar correo
           </button>
           <span role="status">{feedback}</span>
         </div>

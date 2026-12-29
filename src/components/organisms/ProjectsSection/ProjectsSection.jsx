@@ -2,7 +2,7 @@ import ProjectCard from '../../molecules/ProjectCard/ProjectCard'
 import projects from '../../../data/projects'
 import './ProjectsSection.css'
 
-const featured = ['vixel-1', 'sebwave', 'notaria-178', 'videojuego-2d']
+const featured = ['vixel-1', 'sebwave', 'notaria-178', 'videojuego-2d', 'geova', 'splitmeet']
 const categories = {
   featured: 'Destacados',
   web: 'Web',
@@ -19,8 +19,7 @@ export default function ProjectsSection({ category, onCategory }) {
   return (
     <section id="projects" className="block" tabIndex={-1} aria-labelledby="work">
       <div className="wrap">
-        <p className="mono label">01 / Portafolio</p>
-        <div className="projects-heading">
+        <div className="section-head">
           <h2 id="work">Proyectos<span className="period">.</span></h2>
           <div className="filters" role="group" aria-label="Filtrar proyectos">
             {Object.entries(categories).map(([value, label]) =>
@@ -31,7 +30,7 @@ export default function ProjectsSection({ category, onCategory }) {
           </div>
         </div>
         <p className="sr-only" role="status">{selection.length} proyectos en {categories[category]}</p>
-        <div className="work-grid">
+        <div className="work-grid reveal" key={category}>
           {selection.map(project => <ProjectCard key={project.id} project={project} />)}
         </div>
       </div>

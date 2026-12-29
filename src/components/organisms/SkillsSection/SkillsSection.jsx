@@ -1,33 +1,47 @@
-import { techSkillsCategories, softSkills, patternsAndArchitectures } from '../../../data/skills'
+import { Link } from 'react-router-dom'
+import { techSkillsCategories, patternsAndArchitectures } from '../../../data/skills'
+import { projectsUsing } from '../../../utils/projectsUsing'
 import Icon from '../../atoms/Icon'
+import TechIcon from '../../atoms/TechIcon/TechIcon'
+import PatternArt from '../../atoms/PatternArt'
 import './SkillsSection.css'
-
-const groups = [
-  { title: 'Tecnologías y herramientas', rows: techSkillsCategories },
-  { title: 'Patrones y arquitectura', rows: patternsAndArchitectures },
-  { title: 'Habilidades de equipo', rows: softSkills },
-]
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="skills wrap" tabIndex={-1}>
-      <h3>Habilidades</h3>
-      <div>
-        {groups.map(({ title, rows }) => (
-          <details key={title}>
-            <summary>{title}<Icon name="plus" /></summary>
-            <ul>{rows.map(row => (
-              <li key={row.title}>
-                <strong>{row.title}</strong>
-                {row.levels ? (
-                  <dl>{row.levels.map(({ level, tools }) =>
-                    <div key={level}><dt>{level}</dt><dd>{tools.join(' · ')}</dd></div>)}
-                  </dl>
-                ) : <p>{row.desc}</p>}
+    <section id="skills" className="block" tabIndex={-1} aria-labelledby="stack">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="stack">Habilidades<span className="period">.</span></h2>
+          <Link className="text-link" to="/skills">
+            Ver niveles y detalle <Icon name="arrow" size={18} />
+          </Link>
+        </div>
+        <div className="stack reveal">
+          {techSkillsCategories.map(({ title, icon, tools }) => (
+            <div key={title}>
+              <h3><Icon name={icon} size={20} />{title}</h3>
+              <ul className="tools">
+                {tools.filter(({ level }) => level !== 'Principiante').map(({ name, icon }) =>
+                  <li key={name}><TechIcon name={icon} />{name}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <h3 className="patterns-title">Patrones y arquitectura</h3>
+        <ul className="patterns-brief reveal">
+          {patternsAndArchitectures.map(({ title, art, match }) => {
+            const count = projectsUsing(match).length
+            return (
+              <li key={title}>
+                <Link to="/skills#patterns">
+                  <PatternArt name={art} />
+                  <strong>{title}</strong>
+                  <span>{count} {count === 1 ? 'proyecto' : 'proyectos'}</span>
+                </Link>
               </li>
-            ))}</ul>
-          </details>
-        ))}
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

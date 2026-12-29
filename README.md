@@ -16,14 +16,18 @@ Abre la URL de Vite con la ruta `/Portfolio/`. Para probar la versión de produc
 - `src/data/profile.js` contiene correo, teléfono, enlaces y la ruta del CV. El documento que se descarga es `public/cv.pdf`.
 - `src/data/projects.js` reúne las fichas. Usa un identificador estable para conservar los enlaces `/Portfolio/#/project/<id>`. La primera imagen de cada serie es local. Algunas capturas adicionales usan Cloudinary y se cargan al navegar por la galería.
 - La selección inicial está en `ProjectsSection.jsx`. Las composiciones de teléfonos se definen en `ProjectCard.jsx`. Para proyectos sin capturas se muestra una portada tipográfica.
-- `src/data/experiences.js` enlaza cada experiencia con un identificador de proyecto. `src/data/skills.js` contiene las herramientas y los niveles de dominio.
+- `src/data/experiences.js` enlaza cada experiencia con un identificador de proyecto. `src/data/skills.js` contiene las herramientas, los niveles y los patrones. Inicio muestra solo los niveles avanzado y medio; `/Portfolio/#/skills` muestra todo. Los proyectos de cada patrón se obtienen de `projects.js`. Los iconos son símbolos de `public/tech.svg` (Simple Icons, CC0).
 - El contacto abre el cliente de correo del visitante con `mailto:`. También permite copiar la dirección. No se guardan mensajes ni se requiere un servidor de correo.
 
 ## Identidad y movimiento
 
 Los SVG de la firma, la trama y los tokens de la propuesta 04 están en `src/assets/relieve/`. Las tres fuentes y sus licencias se sirven desde `public/fonts/`.
 
-`HeroSection/Relief.jsx` dibuja el pliegue con 208 secciones elípticas. Su animación se detiene fuera de la vista y en pestañas inactivas. Con movimiento reducido se inicia en pausa. El control permite reanudarla de forma explícita.
+`HeroSection/fold.js` dibuja el pliegue con WebGL2 en una sola llamada y `Relief.jsx` controla la pausa y la visibilidad. La animación se detiene fuera de la vista y en pestañas inactivas. Si el equipo va lento baja la resolución y, en último caso, deja la figura fija. Sin WebGL2 se muestra `src/assets/relieve/pliegue.webp`. Con movimiento reducido se inicia en pausa.
+
+El contacto usa la misma figura reflejada (`ContactFold.jsx`): se despliega una vez al llegar y queda fija detrás del pie. Los encuadres `heroView` y `contactView` están en `fold.js`. Los esquemas de cada patrón se dibujan en `atoms/PatternArt.jsx`.
+
+Los textos mantienen un contraste mínimo de 7:1 y 14 px. Usa `--accent-text` para texto e interacción, `--accent` solo para iconos y trazos, y `--edge` para el borde de los botones.
 
 ## Comprobación antes de publicar
 

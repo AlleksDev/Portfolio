@@ -9,7 +9,7 @@ export default function HeroSection() {
   return (
     <section id="hero" className="hero" tabIndex={-1} aria-labelledby="name">
       <div className="hero-copy">
-        <p className="availability mono">Disponible para trabajar</p>
+        <p className="availability">Disponible para trabajar</p>
         <h1 id="name">Alejandro<br />Mendoza<span className="period">.</span></h1>
         <p className="intro"><strong>Desarrollador fullstack y diseñador UI/UX.</strong>{' '}
           Combino código, ilustración e inteligencia artificial.</p>
@@ -21,10 +21,7 @@ export default function HeroSection() {
             Descargar CV <Icon name="download" size={18} />
           </a>
         </div>
-      </div>
-      <div className="hero-base">
         <SocialLinks />
-        <span className="place"><Icon name="pin" size={17} />{profile.location}</span>
       </div>
       <Relief />
     </section>

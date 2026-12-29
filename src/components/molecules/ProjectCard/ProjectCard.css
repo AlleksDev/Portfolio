@@ -8,7 +8,7 @@
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(145deg, #fff4, transparent 45%, #0003);
 }
-.cover img { box-shadow: 0 3cqw 5cqw -1cqw #100f1255; transition: scale .55s cubic-bezier(.22,.75,.16,1) }
+.cover img { box-shadow: 0 3cqw 5cqw -1cqw #100f1255; transition: scale .55s var(--ease-out) }
 .screen { width: 86%; border-radius: 1cqw }
 .game { width: 100%; height: 100%; object-fit: cover }
 .phone {
@@ -18,11 +18,14 @@
 }
 .phone:first-child { margin-right: 4cqw; transform: translateY(14%) rotate(9deg) }
 .phone:last-child { margin-left: 4cqw; transform: translateY(-14%) rotate(9deg) }
-.work-info { display: flex; gap: 1rem; justify-content: space-between; padding-top: clamp(18px, 2vw, 32px); align-items: baseline }
-.work-info p { margin-top: .5rem; font-size: clamp(.95rem, 1.15vw, 1.2rem) }
+.work-info { display: flex; gap: 1rem; justify-content: space-between; padding-top: .9rem; align-items: baseline }
+.work-info p { margin-top: .25rem; font-size: .94rem; line-height: 1.45 }
 .work-info svg { flex: none; transition: transform .25s, color .25s }
-.work:is(:hover,:focus-visible) img { scale: 1.045 }
-.work:is(:hover,:focus-visible) svg { color: var(--accent); transform: translate(3px,-3px) }
+@media (hover: hover) and (pointer: fine) {
+  .work:is(:hover,:focus-visible) img { scale: 1.045 }
+  .work:is(:hover,:focus-visible) svg { color: var(--accent-text); transform: translate(3px,-3px) }
+}
+.work:active .cover { opacity: .85 }
 .type-cover { display: block; width: 80%; font: 800 14cqw/.92 var(--brand-display); letter-spacing: -.075em; transform: rotate(-9deg); color: #fff }
 .entre-senas-palabras .type-cover { color: var(--brand-deep); font: italic 600 13cqw/1 Georgia, serif; transform: none }
 .coiners-drift .type-cover { text-transform: uppercase; font-style: italic; text-shadow: .4cqw .5cqw #ff2e3e, .9cqw 1cqw #770d24 }

@@ -3,12 +3,14 @@ import { Link, useLocation } from 'react-router-dom'
 import Icon from '../../atoms/Icon'
 import white from '../../../assets/relieve/alleks-ink.svg'
 import black from '../../../assets/relieve/alleks-paper.svg'
+import { applyTheme } from '../../../utils/theme'
 import './Navbar.css'
 
 const sections = {
   hero: 'Inicio',
   projects: 'Proyectos',
   about: 'Sobre mí',
+  skills: 'Habilidades',
   experience: 'Experiencia',
   contact: 'Hablemos',
 }
@@ -20,7 +22,7 @@ export default function Navbar() {
   const [active, setActive] = useState('hero')
   const menuButton = useRef(null)
   const dark = theme === 'dark'
-  const current = pathname === '/' ? active : 'projects'
+  const current = pathname === '/' ? active : pathname === '/skills' ? 'skills' : 'projects'
   const changeTheme = 'Activar modo ' + (dark ? 'claro' : 'oscuro')
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function Navbar() {
 
   function toggleTheme() {
     const next = dark ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
+    applyTheme(next)
     setTheme(next)
     try {
       localStorage.setItem('portfolio-theme', next)

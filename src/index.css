@@ -23,28 +23,35 @@
   color-scheme: dark;
   --bg: var(--brand-ink);
   --fg: var(--brand-paper);
-  --muted: #b9b7bf;
-  --line: #343338;
+  --muted: #cbc9d0;
+  --line: #3a393f;
+  --edge: #8b8992;
   --accent: var(--brand-red);
+  --accent-text: var(--brand-tint);
   --panel: #1b1a1e;
 }
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: var(--brand-paper);
   --fg: var(--brand-ink);
-  --muted: #57545a;
-  --line: #dfdde0;
+  --muted: #48454b;
+  --line: #d6d3d8;
+  --edge: #7b7880;
+  --accent-text: var(--brand-deep);
   --accent: var(--brand-deep);
   --panel: #f4f3f4;
 }
 :root {
-  --gutter: max(6.25vw, (100vw - 1520px) / 2);
-  --nav: clamp(78px, 6.7vw, 100px);
-  --space: clamp(72px, 8vw, 132px);
+  --gutter: max(clamp(20px, 5vw, 64px), (100vw - 1240px) / 2);
+  --nav: 68px;
+  --space: clamp(52px, 6vw, 84px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   font-family: var(--brand-body);
   font-weight: var(--brand-body-weight);
-  letter-spacing: var(--brand-body-tracking);
+  letter-spacing: -.008em;
   line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: var(--nav);
 }
@@ -62,40 +69,52 @@ button { border: 0; padding: 0; background: none; font: inherit; letter-spacing:
 ::selection { background: var(--brand-tint); color: var(--brand-ink) }
 h1, h2, h3, h4 { font-family: var(--brand-display); line-height: 1.04; text-wrap: balance }
 h1 { font-weight: var(--brand-display-weight); letter-spacing: var(--brand-display-tracking) }
-h2 { font-size: clamp(3rem, 5.5vw, 6.3rem); font-weight: 770; letter-spacing: -.067em }
-h3 { font-size: clamp(1.65rem, 2.4vw, 2.75rem); font-weight: 710; letter-spacing: -.052em }
+h2 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); font-weight: 770; letter-spacing: -.055em }
+h3 { font-size: clamp(1.2rem, 1.5vw, 1.4rem); font-weight: 690; letter-spacing: -.035em }
 p { color: var(--muted); text-wrap: pretty }
 .wrap { margin-inline: var(--gutter) }
 .block { padding-block: var(--space); border-top: 1px solid var(--line) }
 .mono {
-  font: var(--brand-mono-weight) .75rem/1.5 var(--brand-mono);
-  letter-spacing: .065em;
-  text-transform: uppercase;
+  font: 500 .875rem/1.5 var(--brand-mono);
+  letter-spacing: 0;
 }
 .label { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.25rem; color: var(--muted) }
 .label::before { content: ''; width: 6px; height: 15px; transform: skewX(-23deg); background: var(--brand-red); margin-left: 3px }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-bottom: clamp(1.1rem, 2.2vw, 1.75rem) }
 .period { color: var(--brand-red) }
 .action, .round, .text-link {
   display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
   min-height: 44px; font-size: .96rem; font-weight: 580; line-height: 1.25;
-  transition: color .18s, background .18s, border-color .18s, transform .18s;
+  transition: color .18s, background .18s, border-color .18s, transform .16s var(--ease-out);
 }
-.action { border: 1px solid var(--line); border-radius: 100px; padding: 0 1.55rem; height: 54px; gap: 1rem }
-.action.primary { background: var(--brand-red); color: var(--brand-on-red); border-color: transparent; font-weight: 670 }
-.round { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50% }
-.round:hover, .action:hover { color: var(--bg); background: var(--fg); border-color: var(--fg) }
-.action.primary:hover { background: var(--brand-tint); color: var(--brand-ink); border-color: transparent }
-.text-link:hover { color: var(--accent) }
-.action:active, .round:active { transform: scale(.96) }
+.action { background: var(--bg); border: 1.5px solid var(--edge); border-radius: 100px; padding: 0 1.35rem; height: 46px; gap: .75rem; user-select: none; -webkit-user-select: none }
+/* El texto del botón principal usa el par de mayor contraste (19:1); el rojo queda en el icono. */
+.action.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 650 }
+.action.primary svg { color: var(--brand-red); stroke-width: 2.4 }
+.round { width: 44px; height: 44px; border: 1.5px solid var(--edge); border-radius: 50% }
+@media (hover: hover) and (pointer: fine) {
+  .round:hover, .action:hover { color: var(--bg); background: var(--fg); border-color: var(--fg) }
+  .action.primary:hover { background: var(--accent-text); color: var(--bg); border-color: var(--accent-text) }
+  .action.primary:hover svg { color: inherit }
+  .text-link:hover { color: var(--accent-text) }
+}
+.action:active, .round:active { transform: scale(.97) }
+.text-link:active { opacity: .65 }
 .down { transform: rotate(90deg) }
 .up { transform: rotate(-90deg) }
 .back { transform: rotate(180deg) }
 .sr-only, .skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap }
 .skip:focus { position: fixed; top: 12px; left: 12px; z-index: 100; padding: .6rem 1rem; background: var(--bg) }
 @media (max-width: 800px) {
-  :root { --nav: 72px; --gutter: 5.5vw }
-  .mono { font-size: .7rem }
-  .action { font-size: .9rem; height: 50px; padding-inline: 1.25rem }
+  :root { --nav: 60px }
+  .action { font-size: .92rem; padding-inline: 1.2rem }
+}
+/* Entrada ligada al scroll, sin JavaScript. Donde no hay soporte el contenido se muestra quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 160px }
+    @keyframes reveal { from { opacity: .15; transform: translateY(28px) } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important }

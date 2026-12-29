@@ -1,6 +1,7 @@
+footer .round { background: var(--bg) }
 footer { border-top: 1px solid var(--line) }
-footer .wrap { display: flex; align-items: center; padding-block: 2rem; gap: 2rem }
-footer span { color: var(--muted); font-size: .86rem }
+footer .wrap { display: flex; align-items: center; min-height: 5.5rem; padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); gap: 2rem }
+footer span { color: var(--fg); font-size: .9rem }
 footer .round { margin-left: auto }
 @media (max-width: 560px) {
   footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 1rem }

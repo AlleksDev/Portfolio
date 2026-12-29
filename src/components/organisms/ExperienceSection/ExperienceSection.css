@@ -1,16 +1,23 @@
-.history { margin-top: clamp(2rem, 4vw, 4rem); border-bottom: 1px solid var(--line) }
+.history .cover { border-radius: 7px }
+.history .cover .type-cover { width: auto; font-size: 34cqw; color: #fff }
+.history { border-bottom: 1px solid var(--line) }
 .history details { border-top: 1px solid var(--line) }
-.history summary { display: grid; grid-template-columns: 24% 33% 1fr auto; align-items: center; padding: 2rem 0; cursor: pointer; list-style: none }
+.history summary { display: grid; grid-template-columns: 88px 27% 1fr 13rem auto; gap: 1.5rem; align-items: center; min-height: 80px; cursor: pointer; list-style: none; touch-action: manipulation }
 summary::-webkit-details-marker { display: none }
-.history summary strong { font: 690 clamp(1.5rem, 2.2vw, 2.5rem) / 1.15 var(--brand-display); letter-spacing: -.05em }
-.history summary span { color: var(--muted); padding-right: 1.25rem }
-.history summary svg { transition: transform .22s }
-.history summary:hover svg, .history details[open] svg { color: var(--accent) }
+.history summary strong { font: 680 1.25rem/1.2 var(--brand-display); letter-spacing: -.035em }
+.history summary span { color: var(--muted); font-size: .97rem }
+.history summary svg { transition: transform .22s var(--ease-out), color .18s }
+.history details[open] svg { color: var(--accent) }
 .history details[open] summary svg { transform: rotate(45deg) }
-.history details div { margin: -.3rem 0 1.5rem 24%; max-width: 60ch }
-.history .text-link { margin-top: .55rem }
-@media (max-width: 900px) {
-  .history summary { grid-template-columns: 1fr auto; gap: .5rem; padding-block: 1.5rem }
-  .history summary svg { grid-column: 2; grid-row: 1 / 4 }
-  .history details div { margin-left: 0 }
+.history .text-link svg { transform: none }
+.history details > div { margin: 0 0 1.4rem calc(88px + 1.5rem); max-width: 62ch }
+@media (hover: hover) and (pointer: fine) { .history summary:hover svg { color: var(--accent) } }
+@media (max-width: 800px) {
+  .history summary { grid-template-columns: 76px 1fr auto; gap: 0 1rem; padding-block: .9rem }
+  .history summary strong { font-size: 1.15rem }
+  .history summary .date { font-size: .9rem }
+  .history summary > span { grid-column: 2; font-size: .92rem }
+  .history summary .cover { grid-row: 1 / 4 }
+  .history summary svg { grid-column: 3; grid-row: 1 / 4 }
+  .history details > div { margin-left: 0 }
 }

@@ -1,15 +1,22 @@
-.contact { position: relative; isolation: isolate; overflow: hidden }
-.contact::after {
-  content: ''; position: absolute; inset: 0 0 0 auto; width: 42%; z-index: -1;
-  background: url('../../../assets/relieve/trama.svg') repeat center / clamp(180px, 19vw, 320px);
-  mask-image: linear-gradient(90deg, transparent, black 76%);
+/* El pliegue nace detrás del pie: el lienzo cubre la sección y también la altura del pie. */
+.contact { --footer: 5.5rem; position: relative; isolation: isolate }
+.contact-fold { position: absolute; inset: 0 0 calc(var(--footer) * -1); z-index: -1; background: var(--bg) }
+.contact-fold canvas { display: block; width: 100%; height: 100%; mask-image: linear-gradient(transparent 2%, #000 38%) }
+.contact-fold img { position: absolute; right: 0; height: 100%; width: 55%; object-fit: cover; object-position: right; transform: scaleY(-1) }
+.contact h2 { font-size: clamp(2.6rem, 5.4vw, 4.5rem); margin: 0 0 1.25rem -.04em }
+.contact .wrap { position: relative }
+.contact-lead { color: var(--fg); font-size: 1.05rem }
+.mail { display: inline-flex; align-items: center; min-height: 48px; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 550; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: var(--brand-red); text-decoration-thickness: 2px; text-underline-offset: .3em }
+.mail-row { position: relative; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; width: fit-content }
+.mail-row [role=status] { position: absolute; top: calc(100% + .35rem); font-size: .9rem; color: var(--accent-text) }
+.contacts { display: flex; align-items: center; margin-top: 2.25rem; flex-wrap: wrap; gap: .25rem 1.8rem }
+main:has(.contact) + footer { position: relative; background: none; border-color: transparent }
+@media (max-width: 800px) {
+  .contact .wrap { padding-bottom: 14.5rem }
+  /* Aquí el texto del pie ocupa todo el ancho, así que el pliegue termina justo encima. */
+  .contact-fold { inset: 0 }
+  main:has(.contact) + footer { background: var(--bg); border-color: var(--line) }
+  .mail-row { gap: .6rem }
+  .mail-row .action { padding-inline: 1rem; gap: .5rem }
+  .contact-fold canvas, .contact-fold img { position: absolute; bottom: 0; width: 100%; height: 17rem; mask-image: linear-gradient(transparent, #000 5rem) }
 }
-.contact h2 { font-size: clamp(3.55rem, 10vw, 11rem); margin: 2.3rem 0 1.2rem -.04em }
-.mail-row, .mail-row a, .contacts { display: flex; align-items: center; gap: clamp(12px, 2vw, 32px) }
-.mail-row { position: relative }
-.mail-row a { font-size: clamp(1.08rem, 3.4vw, 4rem); letter-spacing: -.05em; min-height: 44px; gap: .4em }
-.mail-row a svg { width: .85em; height: .85em; color: var(--brand-red) }
-.mail-row a:hover { color: var(--brand-tint) }
-.mail-row span { position: absolute; top: 100%; font-size: .9rem; color: var(--brand-tint) }
-.contacts { margin-top: 4rem; flex-wrap: wrap; gap: .25rem 2.5rem }
-@media (max-width: 800px) { .contact::after { opacity: .22; width: 72% } .mail-row a { font-size: 5.5vw } }

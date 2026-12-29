@@ -9,10 +9,9 @@ export default function AboutSection() {
       <div className="about wrap">
         <figure className="portrait">
           <img width="720" height="720" src={profilePic} alt="Retrato de Alejandro Mendoza" loading="lazy" />
-          <figcaption className="mono"><Icon name="pin" size={16} />{profile.location}</figcaption>
+          <figcaption><Icon name="pin" size={16} />{profile.location}</figcaption>
         </figure>
         <div>
-          <p className="mono label">02 / Sobre mí</p>
           <h2 id="bio">Soy Alleks<span className="period">.</span></h2>
           <p className="statement">Dibujo interfaces en movimiento y escribo el código que les da forma.</p>
           <p>Me llamo Alejandro Ismael Mendoza Ruiz y estudio Ingeniería en Software en México. He diseñado desde los personajes de un videojuego educativo hasta una aplicación que muestra el tráfico de la ciudad en tiempo real.</p>

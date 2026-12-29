@@ -1,11 +1,19 @@
-.projects-heading { display: flex; align-items: end; flex-wrap: wrap; gap: 1.45rem 2rem; justify-content: space-between; margin-bottom: clamp(2rem, 4vw, 4.5rem) }
-.filters { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(1rem, 2.35vw, 2.7rem) }
-.filters button { position: relative; color: var(--muted); min-height: 44px; font-size: .96rem; font-weight: 520 }
-.filters button:hover, .filters button[aria-pressed=true] { color: var(--fg) }
-.filters button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--brand-red) }
-.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(38px, 5vw, 82px) clamp(24px, 2.65vw, 54px) }
-@media (max-width: 760px) {
-  .work-grid { grid-template-columns: 1fr }
-  .filters { gap: 0; width: 100%; justify-content: space-between }
-  .filters button { font-size: clamp(.76rem, 3.45vw, .96rem); min-width: 44px }
+.filters { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.9rem) }
+.filters button { position: relative; color: var(--muted); min-height: 44px; font-size: .92rem; font-weight: 520; transition: color .18s }
+.filters button[aria-pressed=true] { color: var(--fg) }
+.filters button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 4px; height: 2px; background: var(--brand-red) }
+@media (hover: hover) and (pointer: fine) { .filters button:hover { color: var(--fg) } }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.1rem, 2vw, 1.75rem) }
+@media (max-width: 1000px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+/* En el teléfono las fichas se deslizan en horizontal y la página conserva un largo razonable. */
+@media (max-width: 640px) {
+  .filters { width: 100%; justify-content: space-between; gap: .5rem }
+  .filters button { font-size: clamp(.875rem, 3.6vw, .92rem); min-width: 44px }
+  .work-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .work-grid::-webkit-scrollbar { display: none }
+  .work { scroll-snap-align: start }
 }

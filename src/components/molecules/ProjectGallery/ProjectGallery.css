@@ -1,7 +1,7 @@
 .gallery { min-width: 0; scroll-margin-block: 12px }
-.slide { display: grid; place-items: center; background: var(--project-color); height: clamp(260px, 34vw, 680px); padding: 5%; border-radius: var(--brand-radius); touch-action: pan-y pinch-zoom; overflow: hidden; grid-template-rows: minmax(0,1fr) }
+.slide { display: grid; place-items: center; background: var(--project-color); height: clamp(210px, 32vw, 440px); padding: 5%; border-radius: var(--brand-radius); touch-action: pan-y pinch-zoom; overflow: hidden; grid-template-rows: minmax(0,1fr) }
 .slide img { max-height: 100%; width: auto; border-radius: 5px; box-shadow: 0 20px 40px #0003; pointer-events: none; user-select: none; object-fit: contain }
-.mobile .slide { height: clamp(360px, 60svh, 780px); padding: 28px }
+.mobile .slide { height: clamp(340px, 58svh, 560px); padding: 20px }
 .mobile .slide img { border: 5px solid #171619; border-radius: 28px }
 .gallery-actions, .slide-nav { display: flex; align-items: center; gap: .9rem }
 .gallery-actions { justify-content: space-between; padding-top: 1.25rem }
@@ -9,7 +9,7 @@
 .slide-nav span { min-width: 7ch; text-align: center }
 .slide-error { background-color: var(--bg); padding: 1.25rem; text-align: center; border-radius: var(--brand-radius) }
 html:has(.lightbox[open]) { overflow: hidden }
-.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; max-width: none; padding: 1rem; border: none; margin: 0 }
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; max-width: none; padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); border: none; margin: 0; overscroll-behavior: contain }
 .lightbox[open] { display: grid; grid-template-rows: 1fr auto }
 .lightbox .slide { padding: 0; height: 100%; min-height: 0; background: var(--bg) }
 .lightbox .slide img { object-fit: contain; width: 100%; height: 100%; border: none; border-radius: 0 }

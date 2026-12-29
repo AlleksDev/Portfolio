@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useState, useRef } from 'react'
 import { HashRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import HomePage from './components/pages/HomePage/HomePage'
+import SkillsPage from './components/pages/SkillsPage/SkillsPage'
 import MainLayout from './components/templates/MainLayout/MainLayout'
 
 const ProjectDetailPage = lazy(() => import('./components/pages/ProjectDetailPage/ProjectDetailPage'))
@@ -34,6 +35,7 @@ function Portfolio() {
       <Suspense fallback={<div className="wrap block" role="status">Cargando proyecto…</div>}>
         <Routes>
           <Route path="/" element={<HomePage category={category} onCategory={setCategory} />} />
+          <Route path="/skills" element={<SkillsPage />} />
           <Route path="/project/:id" element={<ProjectDetailPage />} />
           <Route path="*" element={<ProjectDetailPage />} />
         </Routes>
