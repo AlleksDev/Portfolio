@@ -1,12 +1,15 @@
 .filters { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.9rem) }
 .filters button { position: relative; color: var(--muted); min-height: 44px; font-size: .92rem; font-weight: 520; transition: color .18s }
-.filters button[aria-pressed=true] { color: var(--fg) }
+.filters button[aria-pressed=true] { color: var(--fg); font-weight: 600 }
+.count { margin-left: .15rem; color: var(--muted); font-size: .875rem; font-weight: 450; font-variant-numeric: tabular-nums }
+[aria-pressed=true] .count { color: var(--accent-text) }
 .filters button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 4px; height: 2px; background: var(--brand-red) }
 @media (hover: hover) and (pointer: fine) { .filters button:hover { color: var(--fg) } }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.1rem, 2vw, 1.75rem) }
 @media (max-width: 1000px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 /* En el teléfono las fichas se deslizan en horizontal y la página conserva un largo razonable. */
 @media (max-width: 640px) {
+  .count { display: none }
   .filters { width: 100%; justify-content: space-between; gap: .5rem }
   .filters button { font-size: clamp(.875rem, 3.6vw, .92rem); min-width: 44px }
   .work-grid {

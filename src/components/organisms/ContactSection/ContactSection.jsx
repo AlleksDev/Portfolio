@@ -24,10 +24,10 @@ export default function ContactSection() {
   }
 
   return (
-    <section className="contact block ink" id="contact" tabIndex={-1}>
+    <section className="contact block ink" id="contact" tabIndex={-1} aria-labelledby="talk">
       <ContactFold />
       <div className="wrap">
-        <h2>Hablemos<span className="period">.</span></h2>
+        <h2 id="talk">Hablemos<span className="period">.</span></h2>
         <p className="contact-lead">¿Tienes un proyecto o una vacante? Escríbeme a</p>
         <a className="mail" href={'mailto:' + profile.email}>{profile.email}</a>
         <div className="mail-row">

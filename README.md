@@ -27,7 +27,7 @@ Los SVG de la firma, la trama y los tokens de la propuesta 04 están en `src/ass
 
 El contacto usa la misma figura reflejada (`ContactFold.jsx`): se despliega una vez al llegar y queda fija detrás del pie. Los encuadres `heroView` y `contactView` están en `fold.js`. Los esquemas de cada patrón se dibujan en `atoms/PatternArt.jsx`.
 
-Los textos mantienen un contraste mínimo de 7:1 y 14 px. Usa `--accent-text` para texto e interacción, `--accent` solo para iconos y trazos, y `--edge` para el borde de los botones.
+La jerarquía combina tamaño, peso y tono: `--fg` para nombres y títulos, `--soft` para lectura, `--muted` para datos de apoyo. Los textos mantienen un contraste mínimo de 7:1 y 14 px. Usa `--accent-text` para texto e interacción, `--accent` solo para iconos y trazos, y `--edge` para el borde de los botones.
 
 ## Comprobación antes de publicar
 

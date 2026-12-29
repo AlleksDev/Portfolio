@@ -11,10 +11,12 @@ const categories = {
   all: 'Todos',
 }
 
+const select = category => category === 'featured'
+  ? featured.map(id => projects.find(project => project.id === id))
+  : projects.filter(project => category === 'all' || project.type === category)
+
 export default function ProjectsSection({ category, onCategory }) {
-  const selection = category === 'featured'
-    ? featured.map(id => projects.find(project => project.id === id))
-    : projects.filter(project => category === 'all' || project.type === category)
+  const selection = select(category)
 
   return (
     <section id="projects" className="block" tabIndex={-1} aria-labelledby="work">
@@ -25,7 +27,7 @@ export default function ProjectsSection({ category, onCategory }) {
             {Object.entries(categories).map(([value, label]) =>
               <button type="button" key={value} aria-pressed={category === value}
                 onClick={() => onCategory(value)}>
-                {label}
+                {label} <span className="count">{select(value).length}</span>
               </button>)}
           </div>
         </div>
