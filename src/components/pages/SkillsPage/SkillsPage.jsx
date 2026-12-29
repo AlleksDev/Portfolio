@@ -50,7 +50,7 @@ export default function SkillsPage() {
         <ul className="pattern-grid">
           {patternsAndArchitectures.map(({ title, desc, art, match }) => (
             <li key={title}>
-              <PatternArt name={art} />
+              <div className="pattern-panel"><PatternArt name={art} /></div>
               <h3>{title}</h3>
               <p>{desc}</p>
               <p className="used-in">{projectsUsing(match).map(({ id, title }) =>

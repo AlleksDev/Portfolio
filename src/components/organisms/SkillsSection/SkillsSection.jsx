@@ -33,7 +33,7 @@ export default function SkillsSection() {
             const count = projectsUsing(match).length
             return (
               <li key={title}>
-                <Link to="/skills#patterns">
+                <Link className="pattern-panel" to="/skills#patterns">
                   <PatternArt name={art} />
                   <strong>{title}</strong>
                   <span>{count} {count === 1 ? 'proyecto' : 'proyectos'}</span>
