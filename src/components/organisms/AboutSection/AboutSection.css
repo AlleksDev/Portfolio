@@ -4,7 +4,7 @@
 .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 4.7; object-fit: cover; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply }
 .portrait figcaption { position: absolute; z-index: 2; bottom: .9rem; left: .9rem; color: white; background: var(--brand-ink); border-radius: 100px; padding: .35rem .85rem .35rem .7rem; display: flex; align-items: center; gap: .5rem; font-size: .9rem }
 .about p { max-width: 62ch; margin-top: .9rem }
-.about .statement { font: 550 clamp(1.2rem, 1.75vw, 1.5rem)/1.25 var(--brand-display); letter-spacing: -.03em; color: var(--accent-text); margin-block: 1rem }
+.about .statement { font: 550 clamp(1.2rem, 1.75vw, 1.5rem)/1.25 var(--brand-display); letter-spacing: -.03em; color: var(--accent-text); margin-block: .75rem 1.25rem }
 .about .text-link { margin-top: .7rem }
 .about .text-link svg { color: var(--accent) }
 @media (max-width: 700px) {

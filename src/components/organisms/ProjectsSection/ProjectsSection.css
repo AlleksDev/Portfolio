@@ -3,7 +3,7 @@
 .filters button[aria-pressed=true] { color: var(--fg) }
 .filters button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 4px; height: 2px; background: var(--brand-red) }
 @media (hover: hover) and (pointer: fine) { .filters button:hover { color: var(--fg) } }
-.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.1rem, 2vw, 1.75rem) }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.1rem, 2vw, 1.75rem) }
 @media (max-width: 1000px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 /* En el teléfono las fichas se deslizan en horizontal y la página conserva un largo razonable. */
 @media (max-width: 640px) {
